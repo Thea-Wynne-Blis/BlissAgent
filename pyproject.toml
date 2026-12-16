@@ -1,0 +1,33 @@
+[project]
+name = "blissagent"
+version = "0.1.0"
+description = "A Python web foundation for the BlissAgent project"
+requires-python = ">=3.12"
+dependencies = [
+    "bcrypt>=5.1.0",
+    "fastapi==0.165.2",
+    "psycopg[binary]==3.3.9",
+    "pydantic-settings>=2.16.4",
+    "pyjwt>=2.15.1",
+    "sqlalchemy==2.0.58",
+    "uvicorn==0.56.0",
+]
+
+[project.scripts]
+blissagent = "blissagent.main:main"
+blissagent-admin = "blissagent.cli:main"
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx==0.29.0",
+    "pytest==9.2.0",
+    "python-dotenv>=1.2.4",
+]

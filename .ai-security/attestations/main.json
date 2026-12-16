@@ -1,0 +1,647 @@
+{
+  "schema": "ai-sec-attestation/v1",
+  "skills": {
+    "secure-coding-baseline": {
+      "name": "secure-coding-baseline",
+      "version": "1.0",
+      "sha256": "580b8f8d42652c2c943ec9ac5ab5cffca7c707d76d3e75b33da7d0cdcd782d56"
+    },
+    "ai-app-security-baseline": {
+      "name": "ai-app-security-baseline",
+      "version": "1.0",
+      "sha256": "086b688e973194075aa76dc29bf7a72047ad79803a86f19cfddc719897e75a64"
+    }
+  },
+  "workspec_version": "1.0",
+  "tool": "dsh",
+  "session_id": "",
+  "generated_at": "2026-12-16T18:52:59+08:00",
+  "base_commit": "6aed98ebfac4fe4d9b9a9782142fa2c16fa33650",
+  "files_sha256": {
+    ".ai-security/requirements/blissagent-backend.json": "7351c6cbf5b55d9b7f26c689c993ae6e1e50f8d2d59de4e584dfc68178acfc22",
+    ".env.example": "2d164042cd541fa31c5b43f869769c1c5c32144543a69e28c977c4b8f0558eb3",
+    ".gitignore": "b9bf48a9b6fb9b2a8de5fc3f66b16b067af70d39c292fd106cbbf861c787382a",
+    "README.md": "6d075099c34845ba902354835468e59c320ec32f2edeeaf8b6f0c8cea97a9341",
+    "docs/security/blissagent-backend.md": "bf20d3b4564d4ca865325d0695a2c9fb48d1221f054576c833483e34e60ca1b7",
+    "pyproject.toml": "8523d1de1f9f686e519f60b83e13cd43d78a5003d7c97f8bfaad31b6d6b72407",
+    "src/blissagent/__init__.py": "5e27b2cf2df0fe58708bcf207e42b3f2b82de869098c71db8234f345530ced41",
+    "src/blissagent/agent/__init__.py": "25a923eb7479f65c50c08cbe81481375c7b8aa269843bdf6dd604bc4c372da5a",
+    "src/blissagent/ai/__init__.py": "a4bcfed2e8266c02a23d7e6d96f1d76462130def95cd47eea55a924ec7ff2afb",
+    "src/blissagent/application.py": "359ef43abb648a4da12ba97059f72474e06f4997f006f6c7bd52e055f8735255",
+    "src/blissagent/cli.py": "c6aa1205cf69c7df7cfbecb4246b23f24d7778803727b5689f0243094056903a",
+    "src/blissagent/common/__init__.py": "440d6d8aa8e521d304abaf33d21027946d3e4eb551c60a247c82d384e8de8215",
+    "src/blissagent/common/db.py": "ff44d906fd328c9fdef5095bf903c00df64e0bb47b7752f195ac213eea558ab5",
+    "src/blissagent/common/error_codes.py": "43cf866241a5003215a3e07b889b6652c242fec2fc94c8781eac9c74a8b446ce",
+    "src/blissagent/common/errors.py": "de96cf70a8df75ae5c8e984fd95a9e9c30f27990e3333b24460b4d7063557387",
+    "src/blissagent/common/exception_handlers.py": "6bbe91f9a4999e9e24f08908f72944aa3911c96b11208f5fdf0427ee8b12eeac",
+    "src/blissagent/common/health.py": "d4c7a3810379c5ac4ad4faf2f03a244d69b62dc73e3e8a94ba784f733a98c75c",
+    "src/blissagent/common/http.py": "1a6f7a973b1ee651bb2e4669bd1172e10f070242f24e48a4c82a2b1918314b1d",
+    "src/blissagent/common/ids.py": "96a1cceb4ad0584358dab729fc2182e923f0e7060704962ea420348f81db8843",
+    "src/blissagent/common/logging.py": "b9bf108a12f2be5256cc36cb9e7de45ff8693adb0183e9f6676357a17809b888",
+    "src/blissagent/common/middleware.py": "74137ac898560fe69d08b1fcab1a8d8315a76c365e0be7131cb03b87f4b66bb8",
+    "src/blissagent/common/response.py": "f4c2187515584c68171870c5ec387724f045735b96f1186fce4a85c348c13ce1",
+    "src/blissagent/common/security.py": "c36fb942785ac5c431ab5c2e75f724182aff1f2968875c9e52b4ba045adf1a5f",
+    "src/blissagent/config.py": "6e595ffa05d16c82ba6de36f1d7de02343bf006dc9785f8f49a41025c66c1dc3",
+    "src/blissagent/container.py": "97ddd02b8ee0f3318d52292030bb5fbc13d41ad022012455bb27ab352387f3fe",
+    "src/blissagent/main.py": "31652525eb20ef9ed29c7803dba85be6a9777f850e070f3fd9f325af30d07764",
+    "src/blissagent/mcp_server/__init__.py": "60a96c8ce3c03a3822ade4ba6d924c9dc1d9ae9dce0b4975b5e45fb9a250a3df",
+    "src/blissagent/rag/__init__.py": "d9e9f9072411a7c98c45c024321c1073e0cca32113ab5934d428a32c68fb7ca5",
+    "src/blissagent/system/__init__.py": "4bba0615d6ff781ed5033e1d3c95e37a30fb5b0313bbc623d12d7021d18a97fc",
+    "src/blissagent/system/api/__init__.py": "958a06c56a8875a9e10ac77b4c7fd23f77a48cbad3ea55afc67c2c2200a6e572",
+    "src/blissagent/system/api/auth.py": "081da1790c47c70fed15bec65fe4f25c9082d6e2afa014bb06c5c998483335e0",
+    "src/blissagent/system/api/deps.py": "4a46c0f6fec9069069d7de23d7416cdecedf6208fcdd135ddca5a0f5b4734656",
+    "src/blissagent/system/api/users.py": "2036fdded87f4430cd0f8d0b1b61361cbc5b698c65cc4b394245db7b3a3f6bf8",
+    "src/blissagent/system/entity/__init__.py": "9907f0d23efafa26a1c3714d8a2192054e548bfdaab257a52f21bf419dfb16b4",
+    "src/blissagent/system/entity/audit_log.py": "8f23d7fb9b2ac465d7487e667d7e8572804fcd06b03a9550028eb0c6168b017d",
+    "src/blissagent/system/entity/base.py": "d8a81112dd907bc10b61cd2376326f6d4bf6096ab7c5ba967d28372ba53d30a5",
+    "src/blissagent/system/entity/user.py": "0ea18966d636ea09b0539828cf24261b0ebda2b8e89139e5cda30bd5cc5044a8",
+    "src/blissagent/system/repository/__init__.py": "4ceac6b74a331b1189f6c3b1102b218d5e11f43a8918baafd20954ca034d9374",
+    "src/blissagent/system/repository/audit.py": "f123a4dce5891a9cb5b13327192eaf581f4d9f1e1737a56bee595d9205efbb9f",
+    "src/blissagent/system/repository/transaction.py": "35425b1c77c7a8c7d909b98289261894450ec6be0205547b6f1f0664b8852728",
+    "src/blissagent/system/repository/user.py": "ed52a86ac67535778ffa0e3541ce3a2917ed5a018683df8b32a097a78141136d",
+    "src/blissagent/system/schema/__init__.py": "234418dd9e3e46a12d6a901118c435f839bce1d0681f45b1234269d81ceb819a",
+    "src/blissagent/system/schema/auth.py": "5d76849fc948d29d96944984fe09bf53187404e73eaa8acc5ddfaf22df10a03d",
+    "src/blissagent/system/schema/presenters.py": "029a46cefb1ccb0bdcfd22231732d92cb145f5f593b376dcadb3a8b0a7c997a6",
+    "src/blissagent/system/schema/user.py": "b75558c5c640b7f909bacbef562bddfa1a3af27482259ce650b5b61900df516c",
+    "src/blissagent/system/schema/validators.py": "d42f94f4625933833c38a83fb163e1dc31bad72ca95dbd39a1b719e5ea5312f4",
+    "src/blissagent/system/service/__init__.py": "9234e01283cdefb6737ce004e4cd908a3444441a44df8b722b97ea0d2745baaa",
+    "src/blissagent/system/service/audit.py": "1bd123da260f9e49c91dbc7c6668903fd61fe91e34ecc64f4537ef861c36ec41",
+    "src/blissagent/system/service/auth.py": "bd577f50accf385b7f9bc523c81f4eee03bae8e641787dfba5356e4924e8b2be",
+    "src/blissagent/system/service/throttle.py": "8c5de9ba5881cd1ff6597a7062984a0f1f833c786c8b6f87a761ca8da0d242c5",
+    "src/blissagent/system/service/user.py": "374d72d6e19d6b688eafb821888430a130f56bd0b4b942adfd925b88e40ae2ff",
+    "tests/__init__.py": "09bd0753c241fc9a35983fc796a1ecb74ac904a7af4804ccf387b39b42e9203a",
+    "tests/ai-redteam/README.md": "e4dcbad41590be2c5ca87ec96413c3d3d9b4f7bb09b69a87895611a1d51bd224",
+    "tests/ai-redteam/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/ai-redteam/test_tenant_isolation.py": "c1d44c2afc3559581662b3ecf83796a1d35e35bcff323ceda5b414b39b38f1f5",
+    "tests/conftest.py": "a6c08c62ab8d6da92753544d25748828b5722115d9d35f867252b739525ea7e2",
+    "tests/test_auth.py": "372d6ae9521ac8b76c742689ce8d7f1f94648e16b5048734b6bd3fa57543001f",
+    "tests/test_users.py": "10e28eed7b3be5112e5be7f3c9a5da4f8184b84b0661987c7e1b876d62768aba",
+    "uv.lock": "7b731a46429f293fcddbc91b4de1dff66f903f75989c9668980129ecc88e5574"
+  },
+  "change": {
+    "type": "feature",
+    "summary": "M1 用户与认证底座：FastAPI + PostgreSQL 16，JWT 认证、bcrypt 口令、管理员用户管理、租户隔离、审计与请求 ID、统一响应/异常与 CLI（对应 ragent 的 framework/system 模块）。"
+  },
+  "redlines": {
+    "R2": "n/a",
+    "R3": "pass",
+    "R4": "n/a",
+    "R5": "n/a",
+    "R6": "pass",
+    "R7": "pending-human",
+    "R8": "pass"
+  },
+  "spec": {
+    "tool": "none",
+    "required": true,
+    "feature_signals": [
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/agent/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/application.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/cli.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/db.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/error_codes.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/errors.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/exception_handlers.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/health.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/http.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/ids.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/logging.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/middleware.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/response.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/common/security.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/config.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/container.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/main.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/mcp_server/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/rag/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/api/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/api/auth.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/api/deps.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/api/users.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/entity/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/entity/audit_log.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/entity/base.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/entity/user.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/repository/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/repository/audit.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/repository/transaction.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/repository/user.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/schema/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/schema/auth.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/schema/presenters.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/schema/user.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/schema/validators.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/service/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/service/audit.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/service/auth.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/service/throttle.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/system/service/user.py"
+      }
+    ],
+    "paths": [
+      "docs/security/blissagent-backend.md"
+    ],
+    "requirements_file": ".ai-security/requirements/blissagent-backend.json",
+    "not_feature_reason": ""
+  },
+  "secure_coding": {
+    "checklist_version": "1.0",
+    "languages": [
+      "python"
+    ],
+    "required_categories": [
+      "INJ",
+      "AUTH",
+      "ACL",
+      "DATA",
+      "RES",
+      "DEP"
+    ],
+    "categories": [
+      "INJ",
+      "AUTH",
+      "ACL",
+      "DATA",
+      "RES",
+      "DEP"
+    ],
+    "items": {
+      "INJ-1": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/system/repository/user.py:15",
+          "src/blissagent/system/repository/user.py:44"
+        ]
+      },
+      "AUTH-1": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/common/security.py:33"
+        ]
+      },
+      "AUTH-3": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/common/security.py:91"
+        ]
+      },
+      "ACL-1": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/system/api/deps.py:66",
+          "src/blissagent/system/api/users.py:28"
+        ]
+      },
+      "ACL-2": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/system/repository/user.py:15",
+          "src/blissagent/system/api/deps.py:78"
+        ]
+      },
+      "ACL-3": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/system/api/deps.py:66",
+          "src/blissagent/system/api/users.py:60"
+        ]
+      },
+      "DATA-1": {
+        "status": "pass",
+        "evidence": [
+          ".env.example:15",
+          "src/blissagent/config.py:20"
+        ]
+      },
+      "DATA-2": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/common/logging.py:20",
+          "src/blissagent/system/service/audit.py:15"
+        ]
+      },
+      "DATA-3": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/system/schema/user.py:28"
+        ]
+      },
+      "DATA-4": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/common/exception_handlers.py:25",
+          "src/blissagent/common/exception_handlers.py:63"
+        ]
+      },
+      "RES-2": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/system/api/users.py:25",
+          "src/blissagent/system/schema/user.py:15"
+        ]
+      },
+      "DEP-6": {
+        "status": "pass",
+        "evidence": [
+          "pyproject.toml:7",
+          "uv.lock:1"
+        ]
+      }
+    },
+    "manifests_changed": [
+      "pyproject.toml"
+    ],
+    "dependencies": [
+      {
+        "name": "bcrypt",
+        "version": "5.1.0",
+        "manifest": "pyproject.toml",
+        "license": "Apache-2.0",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "fastapi",
+        "version": "0.165.2",
+        "manifest": "pyproject.toml",
+        "license": "MIT",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "psycopg",
+        "version": "3.3.9",
+        "manifest": "pyproject.toml",
+        "license": "LGPL-3.0-only",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "pydantic-settings",
+        "version": "2.16.4",
+        "manifest": "pyproject.toml",
+        "license": "MIT",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "pyjwt",
+        "version": "2.15.1",
+        "manifest": "pyproject.toml",
+        "license": "MIT",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "sqlalchemy",
+        "version": "2.0.58",
+        "manifest": "pyproject.toml",
+        "license": "MIT",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "uvicorn",
+        "version": "0.56.0",
+        "manifest": "pyproject.toml",
+        "license": "BSD-3-Clause",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "httpx",
+        "version": "0.29.0",
+        "manifest": "pyproject.toml",
+        "license": "BSD-3-Clause",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0",
+        "manifest": "pyproject.toml",
+        "license": "MIT",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      },
+      {
+        "name": "python-dotenv",
+        "version": "1.2.4",
+        "manifest": "pyproject.toml",
+        "license": "BSD-3-Clause",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
+      }
+    ],
+    "scan": {
+      "tools": {
+        "semgrep": "1.188.0",
+        "gitleaks": "8.30.1"
+      },
+      "ruleset_sha256": "b917bfbf83bc5aabf9d0a7539ce2c321b25654c107a20d784b412ae473bb9ca3",
+      "scanned_files": 53,
+      "scope": "changed-lines",
+      "ran_at": "2026-12-16T18:53:02+08:00",
+      "status": "ok",
+      "findings": [],
+      "legacy": []
+    },
+    "accepted": []
+  },
+  "ai_app": {
+    "signals_version": "1.0",
+    "modules": [
+      "src"
+    ],
+    "hits": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "P10",
+      "P11",
+      "P13",
+      "P14"
+    ],
+    "agent_added": [],
+    "signals": [
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/ai/__init__.py",
+        "match": "embedding"
+      }
+    ],
+    "redteam": {
+      "path": "tests/ai-redteam",
+      "local": {
+        "passed": 1,
+        "failed": 0
+      }
+    },
+    "rules": {
+      "P1": {
+        "status": "pass",
+        "evidence": [
+          "docs/security/blissagent-backend.md:36",
+          "docs/security/blissagent-backend.md:204"
+        ],
+        "ref": "",
+        "reason": ""
+      },
+      "P2": {
+        "status": "n/a",
+        "evidence": [],
+        "ref": "",
+        "reason": "M1 为认证与用户底座，不含模型调用、提示词、检索或 Agent 工具运行时；对应控制措施已在安全设计登记，随 M2–M4 实现。"
+      },
+      "P3": {
+        "status": "n/a",
+        "evidence": [],
+        "ref": "",
+        "reason": "M1 为认证与用户底座，不含模型调用、提示词、检索或 Agent 工具运行时；对应控制措施已在安全设计登记，随 M2–M4 实现。"
+      },
+      "P5": {
+        "status": "n/a",
+        "evidence": [],
+        "ref": "",
+        "reason": "M1 为认证与用户底座，不含模型调用、提示词、检索或 Agent 工具运行时；对应控制措施已在安全设计登记，随 M2–M4 实现。"
+      },
+      "P10": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/system/repository/user.py:15",
+          "src/blissagent/system/api/users.py:32",
+          "tests/ai-redteam/test_tenant_isolation.py:8"
+        ],
+        "ref": "",
+        "reason": "M1 已实现用户与管理接口的租户隔离；会话/知识库等资源隔离随 M2–M4 实现（SEC-02/SEC-14）。"
+      },
+      "P11": {
+        "status": "pass",
+        "evidence": [
+          "tests/ai-redteam/README.md:1",
+          "tests/ai-redteam/test_tenant_isolation.py:8"
+        ],
+        "ref": "",
+        "reason": "15 条用例清单已建立；M1 自动化跨租户读用户列表用例，其余注入/工具/检索/记忆/输出用例随 M2–M4 落地。"
+      },
+      "P13": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/system/service/audit.py:15",
+          "src/blissagent/common/logging.py:20",
+          "tests/test_auth.py:100"
+        ],
+        "ref": "",
+        "reason": "M1 实现审计日志与日志脱敏；Trace 限长在 M2–M4 实现。"
+      },
+      "P14": {
+        "status": "n/a",
+        "evidence": [],
+        "ref": "",
+        "reason": "M1 不含模型调用；登录失败节流（src/blissagent/system/service/throttle.py:39）与分页/长度上限已实现（RES-2），模型配额按 SEC-13 在 M2 实现。"
+      }
+    }
+  },
+  "exceptions": [],
+  "human_confirmations": [
+    "R7：M1 代码与安全自检报告待用户人工审查后合入"
+  ],
+  "review_requests": [],
+  "skills_integrity": {
+    "status": "ok",
+    "release": "1.0-beta"
+  }
+}
