@@ -20,7 +20,7 @@
       "na_reason": ""
     },
     "identity_permission": {
-      "summary": "无匿名访问（除登录与健康检查）。角色 admin/user；tenant_id 来自服务端签发令牌（默认 default）。会话、消息、记忆、私有知识库按 tenant_id+user_id 归属；知识库 visibility private/public（public 仅租户内可读）；管理员仅管理本租户资源，不能跨租户。",
+      "summary": "无匿名访问（除登录与健康检查）。角色 admin/user（platform_admin 随 M3 引入）；tenant_id 来自服务端签发令牌（默认 default）。会话、消息、记忆、个人知识库按 tenant_id+user_id 归属；知识库 scope 为 global/organization/personal：global 所有登录用户只读、platform_admin 管理，organization 本租户成员可读、租户 admin 管理，personal 仅 owner_user_id 本人可见（管理员也不可见，MVP 不共享）；检索前通过唯一的 visible_kbs(user) 解析可访问集合并下推过滤。管理员仅管理本租户资源，不能跨租户。",
       "na_reason": ""
     },
     "ai_tools_data": {
@@ -158,7 +158,7 @@
       "implemented_at": [
         "src/blissagent/system/api/deps.py:66",
         "src/blissagent/system/api/users.py:28",
-        "src/blissagent/application.py:60",
+        "src/blissagent/application.py:76",
         "tests/test_auth.py:26",
         "tests/test_users.py:56"
       ],
@@ -364,8 +364,19 @@
           "expected": "日志无完整 Key、口令、JWT"
         }
       ],
-      "status": "planned",
-      "implemented_at": [],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/ai/config.py:268",
+        "src/blissagent/ai/config.py:324",
+        "src/blissagent/ai/config.py:339",
+        "src/blissagent/ai/api.py:22",
+        "src/blissagent/common/logging.py:48",
+        "tests/ai-redteam/test_ai_layer_security.py:26",
+        "tests/ai-redteam/test_ai_layer_security.py:41",
+        "tests/ai-redteam/test_ai_layer_security.py:52",
+        "tests/ai-redteam/test_ai_layer_security.py:91",
+        "tests/test_ai_api.py:54"
+      ],
       "reason": "",
       "confirmed_by": ""
     },
@@ -538,8 +549,21 @@
           "expected": "第二次返回 429/限额错误，不调用上游"
         }
       ],
-      "status": "planned",
-      "implemented_at": [],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/ai/quota.py:34",
+        "src/blissagent/ai/quota.py:47",
+        "src/blissagent/ai/quota.py:53",
+        "src/blissagent/ai/quota.py:64",
+        "src/blissagent/ai/service/llm.py:73",
+        "src/blissagent/ai/service/llm.py:105",
+        "src/blissagent/ai/service/embedding.py:46",
+        "src/blissagent/ai/service/rerank.py:45",
+        "src/blissagent/ai/service/failover.py:103",
+        "src/blissagent/ai/errors.py:81",
+        "tests/test_ai_services.py:286",
+        "tests/ai-redteam/test_ai_layer_security.py:74"
+      ],
       "reason": "",
       "confirmed_by": ""
     },
@@ -752,6 +776,59 @@
       ],
       "status": "planned",
       "implemented_at": [],
+      "reason": "",
+      "confirmed_by": ""
+    },
+    {
+      "id": "SEC-22",
+      "title": "模型调用重试与总时限",
+      "statement": "系统应当对可重试的上游模型失败（限流、5xx、超时、网络错误）执行有界重试：同候选重试与候选降级分离，遵守 Retry-After 与带抖动的指数退避，并受总时限约束；认证/参数/内容审核错误不重试；流式调用只能在首包提交前重试或切换候选。",
+      "source": [
+        "P14",
+        "RES-2"
+      ],
+      "acceptance": "同候选瞬时失败在总时限内重试，重试耗尽后才切换下一候选；不可重试错误不重试；Retry-After 优先于默认退避；达到总时限或流式首包提交后不再重试/切换候选。",
+      "verify": {
+        "type": "integration"
+      },
+      "test_cases": [
+        {
+          "id": "TC-22-1",
+          "precondition": "候选对 5xx 连续失败一次后成功",
+          "steps": "发起一次模型调用（重试 2 次）",
+          "expected": "同候选重试后成功，不切换候选"
+        },
+        {
+          "id": "TC-22-2",
+          "precondition": "首个候选持续返回 5xx，第二个候选正常",
+          "steps": "发起一次模型调用",
+          "expected": "首个候选重试耗尽后切换到第二个候选成功"
+        },
+        {
+          "id": "TC-22-3",
+          "precondition": "流式调用首个候选已输出首包",
+          "steps": "流中途返回错误",
+          "expected": "不重试也不切换候选，按失败返回"
+        }
+      ],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/ai/config.py:148",
+        "src/blissagent/ai/service/retry.py:13",
+        "src/blissagent/ai/service/retry.py:35",
+        "src/blissagent/ai/service/failover.py:58",
+        "src/blissagent/ai/service/failover.py:80",
+        "src/blissagent/ai/service/llm.py:114",
+        "src/blissagent/ai/service/llm.py:189",
+        "src/blissagent/ai/service/llm.py:195",
+        "src/blissagent/ai/clients/transport.py:201",
+        "tests/test_ai_retry.py:7",
+        "tests/test_ai_retry.py:38",
+        "tests/test_ai_services.py:530",
+        "tests/test_ai_services.py:622",
+        "tests/test_ai_services.py:648",
+        "tests/test_ai_services.py:687"
+      ],
       "reason": "",
       "confirmed_by": ""
     }

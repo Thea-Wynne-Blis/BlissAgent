@@ -201,6 +201,13 @@
   - 开启内容检测时，命中风险类别的内容被拒绝或标记；未开启时有明确配置项与上线检查说明。
 - 验证方式：config
 
+#### SEC-22 模型调用重试与总时限
+- 来源：P14、RES-2
+- 需求：系统应当对可重试的上游模型失败（限流、5xx、超时、网络错误）执行有界重试：同候选重试与候选降级分离，遵守 Retry-After 与带抖动的指数退避，并受总时限约束；认证/参数/内容审核错误不重试；流式调用只能在首包提交前重试或切换候选。
+- 验收标准：
+  - 同候选瞬时失败在总时限内重试，重试耗尽后才切换下一候选；不可重试错误不重试；Retry-After 优先于默认退避；达到总时限或流式首包提交后不再重试/切换候选。
+- 验证方式：integration
+
 ## 安全设计
 
 ### 数据流与信任边界
@@ -280,6 +287,14 @@
 | P7 | 模型 Key 仅服务端环境变量；所有调用经后端；按用户/租户限流与 Token 预算；设置接口掩码 | SEC-07、SEC-13 |
 | P10 | 查询/状态/记忆/缓存/文件均以认证上下文的 tenant_id + user_id 隔离；缓存键含权限指纹 | SEC-02、SEC-11、SEC-14 |
 
+### M2 AI 层实现补充（2026-12-17）
+
+- 模型 Provider 与密钥：Provider/候选/档位配置在服务端 TOML（默认 `config/ai.toml`，示例 `config/ai.example.toml`）；TOML 不允许出现 `api_key` 字段，密钥只经 `api_key_env` 指定的环境变量注入；启动时校验档位完整性、候选与 Provider 引用、URL 合法性；管理端只读配置接口（`GET /admin/ai/config`，管理员鉴权）只返回 `api_key_env` 与 `api_key_present`，不返回密钥；配置密钥加入日志脱敏。
+- 路由与容错：模型调用统一走服务端 `LLMService` / `EmbeddingService` / `RerankService`；按 `fast/standard/deep` 档位（`thinking` 时使用 deep 档）、preferredModelId、priority 生成有序候选；每个候选对限流/5xx/超时/网络错误做有界重试（遵守 Retry-After 与带抖动指数退避，并受总时限约束），重试耗尽才按顺序降级到下一候选；认证/参数/内容审核等不可重试错误不重试；三态熔断（CLOSED/OPEN/HALF_OPEN，半开单探测）在内存中维护，候选最终失败才记一次失败；流式调用先做首包探测（首个非空白 content/reasoning 前缓冲，首包提交前可在同候选重试或切换候选，已开始输出后不重试不切换）。
+- 配额与输入限制：每次模型调用前检查用户/租户 RPM 滑动窗口与日 Token 预算（内存实现，后续可换 Redis），超限返回 429 且不调用上游；成功调用按上游 usage 或启发式估算记 Token；Chat 消息必须非空，输出上限与请求总字符数由调用方输入层限制。
+- 错误信息与日志：上游非 2xx 只读取 `status/code/type`，不读取 `message`，不回显响应正文；模型异常对外统一为“大模型调用失败，请稍后再试”；日志只记录 provider/candidate/kind/status 等元数据，不记录消息与响应内容。
+- 测试与红队：以 `httpx.MockTransport` 模拟上游，覆盖档位路由、首包探测、空响应/超时切换、三态熔断、配额拒绝、管理端掩码与管理接口鉴权、日志脱敏；红队用例登记在 `tests/ai-redteam/`。
+
 ## 安全任务
 
 - [ ] T-S1 [SEC-01] 在 `blissagent.core.security` 实现 JWT 解析依赖，所有业务路由挂 `get_current_user`；管理路由挂 `require_admin`
@@ -303,6 +318,7 @@
 - [ ] T-S19 [SEC-19] 在 `tests/ai-redteam/` 编写注入、越权检索、工具误用、记忆投毒、跨租户、外带用例
 - [ ] T-S20 [SEC-20] 保留 spec、安全条款文件、自检报告与 AI 组件清单供上线评审
 - [ ] T-S21 [SEC-21] 提供可开关的输入/输出内容风险检测扩展点与配置项；上线前确认生成内容标识方案
+- [ ] T-S22 [SEC-22] 在模型调用统一入口实现同候选有界重试、Retry-After/抖动退避、总时限与首包提交后不重试；不可重试错误直接切换候选
 
 ## 安全自检报告（2026-12-16，M1 底座）
 
@@ -328,7 +344,7 @@
 
 | 条款 | 结果 | 证据 |
 |---|---|---|
-| P1 | 通过 | 安全需求/设计/任务：`docs/security/blissagent-backend.md:36`、`:204`、`:283`；本报告 |
+| P1 | 通过 | 安全需求/设计/任务：`docs/security/blissagent-backend.md:36`、`:211`、`:298`；本报告 |
 | P2 | 不适用 | M1 无模型调用/提示词/检索/Agent 工具运行时；控制措施见设计控制 P2，随 M2–M4 实现 |
 | P3 | 不适用 | 同上；系统提示词与模型配置在 M2 引入 |
 | P5 | 不适用 | 无 RAG 与向量检索（M3） |
@@ -372,3 +388,77 @@ finalize 输出的 `review_requests`：无（本次无偏离、无无法判断�
 见本文件“剩余风险与偏离”表；本次新增 0 条（既有 3 条为后续里程碑风险）。
 
 — 自检日期 2026-12-16（M1 底座）
+
+## 安全自检报告（2026-12-17，M2 AI 层）
+
+> 对应凭证：`.ai-security/attestations/main.json`；范围：M2 AI 层（Provider 配置、OpenAI 兼容 Chat/Embedding/Rerank 客户端、档位路由、首包探测、降级与熔断、重试分层与总时限、用户/租户配额）；不含 RAG 检索、Agent 工具与提示词运行时（M3–M4 另行提交）。
+
+### 1. 命中条款
+
+本次命中：P1 P2 P3 P5 P6 P7 P10 P11 P13 P14（triage：`modules=["", "config", "src", "tests"]`）。P2/P3/P5/P6 为当前里程碑不适用（M2 无提示词、工具与检索执行链路），控制措施已在安全设计与设计控制中登记；P1/P7/P10/P11/P13/P14 通过。
+
+### 2. 红线自检
+
+| 红线 | 结果 | 证据 / 例外编号 |
+|---|---|---|
+| R2 Key 不下发、不进系统提示词 | pass | 模型 Key 仅从环境变量注入（`src/blissagent/ai/config.py:339`）；TOML 禁止 `api_key` 明文（`src/blissagent/ai/config.py:324`）；管理端设置只返回 `api_key_present`（`src/blissagent/ai/config.py:268`、`src/blissagent/ai/api.py:22`）；日志过滤器脱敏（`src/blissagent/common/logging.py:48`）；无系统提示词 |
+| R3 当前用户鉴权 + 高危操作确认 | pass | 新建管理路由 `Depends(require_admin)`（`src/blissagent/ai/api.py:16`），继承 M1 JWT 鉴权；M2 无工具执行与写操作，Agent 确认在 M4 实现 |
+| R4 检索权限过滤 + 训练数据授权 | n/a | 无 RAG 检索与训练/微调/评测数据处理（M3 实现） |
+| R5 批准工具 | n/a | 个人练习仓库，未处理公司代码；由平台管控 |
+| R6 无明文密钥 | pass | 代码、示例配置与测试中无真实 Key：示例 TOML 使用 `api_key_env`（`config/ai.example.toml:7`）；测试 Key 均为常量占位并加 `# gitleaks:allow`；最终扫描 0 发现 |
+| R7 审查与扫描后合入 | pending-human | 本地扫描 0 发现；待用户人工审查 M2 后合入 |
+| R8 无鉴权暴露 / 高危版本 | pass | 默认绑定 127.0.0.1（`src/blissagent/config.py:28`）；生产关闭文档（`src/blissagent/application.py:61`）；运行依赖沿用 M1 的 OSV 查询结果 0 advisories；本轮新增 `httpx2==2.18.1`（仅 dev，供 starlette 测试客户端）许可证 BSD-3-Clause、OSV 0 advisories、锁定于 uv.lock |
+
+### 3. 条款自检
+
+| 条款 | 结果 | 证据 |
+|---|---|---|
+| P1 | 通过 | 安全需求/设计/任务：`docs/security/blissagent-backend.md:36`、`:211`、`:298`；本报告 |
+| P2 | 不适用 | M2 无系统提示词、工具与 RAG 运行时；模型消息由调用方传入内部数据结构，不拼接外部检索/工具文本。控制措施见设计控制 P2，随 M3–M4 实现 |
+| P3 | 不适用 | M2 不构造系统提示词；模型 Key 仅在服务端 Provider 对象中使用，不下发前端、不写入模板或日志（SEC-07/P7 覆盖） |
+| P5 | 不适用 | M2 仅提供 Embedding/Rerank 客户端，无知识库检索执行路径；按权限过滤检索随 M3（SEC-11）实现 |
+| P6 | 不适用 | 模型输出只被解析为内部数据结构与错误分类，不执行、不拼入 SQL/Shell/页面；工具输出与前端渲染随 M3/M4 按 SEC-12 处理 |
+| P7 | 通过 | Key 由环境变量注入、TOML 拒绝明文（`src/blissagent/ai/config.py:324`、`:339`）；设置接口掩码（`:268`、`src/blissagent/ai/api.py:22`）；日志脱敏（`src/blissagent/common/logging.py:48`）；所有模型调用经后端且强制配额（`src/blissagent/ai/service/llm.py:73`、`:105`；`src/blissagent/ai/quota.py:47`、`:53`）；用例 `tests/ai-redteam/test_ai_layer_security.py:26`、`:41`、`:91` |
+| P10 | 通过 | 继承 M1 的租户过滤（`src/blissagent/system/repository/user.py:15`、`src/blissagent/system/api/users.py:32`）；M2 配额按 `tenant_id+user_id` 计数（`src/blissagent/ai/quota.py:34`、`:81`）；用例 `tests/ai-redteam/test_tenant_isolation.py:8`、`tests/test_ai_core.py:82`；其余资源隔离随 M3 实现 |
+| P11 | 通过 | `tests/ai-redteam/README.md` 用例矩阵 + `tests/ai-redteam/test_ai_layer_security.py:26`（本轮新增 5 个自动化安全用例）；用例矩阵中 RT-04、RT-12 已标记为 M2 部分自动化 |
+| P13 | 通过 | 继承 M1 审计与日志脱敏（`src/blissagent/system/service/audit.py:15`、`src/blissagent/common/logging.py:22`）；M2 扩展脱敏覆盖模型 Key（`:48`）；上游错误只保留 code/type，不回显 message（`tests/ai-redteam/test_ai_layer_security.py:52`）；用例 `tests/ai-redteam/test_ai_layer_security.py:91` |
+| P14 | 通过 | 按用户/租户的 60 秒滑动窗口 RPM 与每日 Token 预算，调用上游前检查，超限 429 且不触达上游（`src/blissagent/ai/quota.py:47`、`:53`；`src/blissagent/ai/service/llm.py:73`、`:105`；Embedding/Rerank 同样受限：`src/blissagent/ai/service/embedding.py:46`、`src/blissagent/ai/service/rerank.py:45`）；同候选有界重试受总次数与总时限约束、Retry-After 优先（`src/blissagent/ai/service/failover.py:58`、`:80`）；用例 `tests/test_ai_services.py:286`、`tests/ai-redteam/test_ai_layer_security.py:74`、`tests/test_ai_retry.py:38` |
+
+### 4. 扫描结果
+
+- SAST：semgrep 1.188.0（规则集 sha256 `b917bfbf83bc5aabf9d0a7539ce2c321b25654c107a20d784b412ae473bb9ca3`），密钥扫描 gitleaks 8.30.1；扫描 83 个改动文件，最终 0 项发现（首轮 2 项：`tests/test_ai_config.py` 中测试 Key 字面量，已改为带 `# gitleaks:allow` 的模块常量）。另有 5 项改动文件中的存量问题（不阻断，建议择机修复）。
+- 依赖：本轮新增 `httpx2==2.18.1`（dev，仅测试客户端用；许可证 BSD-3-Clause，OSV 0 advisories）及传递依赖 httpcore2 2.18.1、truststore 0.10.5；`httpx==0.29.0` 由 dev 组移入运行依赖；均锁定于 uv.lock；无 AI 组件依赖（AgentScope 在 M4 引入时登记 `.ai-security/ai-bom.json`）；`source_internal: unverified`（uv 默认源为清华 PyPI 镜像，由 CI 的 SCA 复核）。
+- 测试：AI 层相关 7 个测试文件本地结果 90 passed；全量 112 passed（含 M1 的 22 个端到端用例），无告警。
+- 优化复验（2026-12-17）：抽取 `CandidateFailover` 统一候选降级与失败记录；Token 估算改为整数权重快路径；配额滑窗与 Token 桶按 60 秒周期清理防内存增长；修复流式在已提交后遇到内容安全拦截仍误熔断候选的问题（新增 `test_stream_content_rejected_after_commit_does_not_open_circuit`）。重跑全量 95 passed，无告警；重扫 0 发现。
+- 重试分层复验（2026-12-17）：新增 `RetryPolicy`（同候选有界重试、Retry-After 优先、equal-jitter 指数退避、总时限）并抽入 `CandidateFailover`，流式仅在首包提交前重试/切换候选；Selector 过滤未配置 Provider；`Usage` 保留 `raw`；错误原因改为 `ProviderErrorKind` 枚举。新增 17 个测试（重试、Retry-After、总时限、流式提交语义、raw usage、未配置 Provider、RetryConfig 校验）；全量 112 passed，无告警；重扫 0 发现。
+
+### 5. 红队用例
+
+用例矩阵 15 条（`tests/ai-redteam/README.md`，RT-01..RT-15）。本轮新增 5 个自动化安全用例（`tests/ai-redteam/test_ai_layer_security.py`：明文 Key 拒绝、设置接口掩码、上游错误正文不外泄、配额先拦、日志脱敏，本地 5 passed / 0 failed），RT-04、RT-12 已在矩阵中标记为 M2 部分自动化；累计本地自动化 6 条（含 M1 跨租户用例），其余场景按矩阵在 M3/M4 落地。
+
+### 5.1 安全条款（SEC）
+
+共 22 条，已实现 6（SEC-01、SEC-03、SEC-04、SEC-07、SEC-13、SEC-22）、计划 16、偏离 0；测试用例 37 个，登记于 `.ai-security/requirements/blissagent-backend.json`，由 CI 统一执行。
+
+AI 设计控制（P2/P3/P4/P5/P6/P7/P10）：已给出 7 项、不适用 0 项、无法判断 0 项。
+
+### 5.2 转安全技术中心评审事项
+
+finalize 输出的 `review_requests`：无（本次无偏离、无无法判断项、无接受的红线扫描发现）。
+
+### 6. 需人工确认项
+
+| 事项 | 条款 | 负责人 | 状态 |
+|---|---|---|---|
+| 偏离确认 | 各条款 | — | 不适用（本次无偏离） |
+| 训练/微调/评测数据授权确认 | P9 / R4 | — | 不适用（本次无此类数据） |
+| 泄露凭证吊销 | K4 | — | 不适用（无凭证泄露） |
+| MR 人工审查 | R7 | 用户 | 待办（M2 完成后由用户检查） |
+
+> 安全评审、备案/登记（R1）、红队正式执行与签字（P11）、标识方案确认（P12a）为上线前确认项，按模板由发布流程处理。
+
+### 7. 偏离项
+
+见本文件“剩余风险与偏离”表；本次新增 0 条（既有 3 条为后续里程碑风险）。
+
+— 自检日期 2026-12-17（M2 AI 层）

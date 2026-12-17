@@ -1,0 +1,83 @@
+# AI 层配置示例：复制为 config/ai.toml 后按需修改。
+# 禁止在本文件写入 api_key；密钥只在环境变量中提供，变量名由 api_key_env 指定。
+# 例如：DEEPSEEK_API_KEY、BAILIAN_API_KEY
+
+[providers.deepseek]
+base_url = "https://api.deepseek.com/v1"
+api_key_env = "DEEPSEEK_API_KEY"
+chat_path = "/chat/completions"
+
+[providers.bailian]
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+api_key_env = "BAILIAN_API_KEY"
+chat_path = "/chat/completions"
+embedding_path = "/embeddings"
+
+[providers.bailian-rerank]
+base_url = "https://dashscope.aliyuncs.com"
+api_key_env = "BAILIAN_API_KEY"
+rerank_path = "/api/v1/services/rerank/text-rerank/text-rerank"
+
+[[chat.candidates]]
+id = "deepseek-chat"
+provider = "deepseek"
+model = "deepseek-chat"
+
+[[chat.candidates]]
+id = "qwen-plus"
+provider = "bailian"
+model = "qwen-plus"
+
+[[chat.candidates]]
+id = "deepseek-reasoner"
+provider = "deepseek"
+model = "deepseek-reasoner"
+supports_thinking = true
+
+[chat.tiers.fast]
+candidates = ["deepseek-chat"]
+timeout_ms = 8000
+
+[chat.tiers.standard]
+candidates = ["deepseek-chat", "qwen-plus"]
+timeout_ms = 30000
+
+[chat.tiers.deep]
+candidates = ["deepseek-reasoner"]
+timeout_ms = 60000
+
+[embedding]
+default_model = "qwen-embedding"
+timeout_ms = 30000
+
+[[embedding.candidates]]
+id = "qwen-embedding"
+provider = "bailian"
+model = "text-embedding-v4"
+dimension = 1536
+
+[rerank]
+default_model = "qwen-rerank"
+timeout_ms = 30000
+
+[[rerank.candidates]]
+id = "qwen-rerank"
+provider = "bailian-rerank"
+model = "qwen3-rerank"
+
+[selection]
+failure_threshold = 2
+open_duration_ms = 30000
+
+[quota]
+enabled = true
+user_requests_per_minute = 30
+tenant_requests_per_minute = 300
+user_tokens_per_day = 1000000
+tenant_tokens_per_day = 10000000
+
+[retry]
+max_attempts_per_candidate = 2
+base_delay_ms = 250
+max_delay_ms = 2000
+total_timeout_ms = 120000

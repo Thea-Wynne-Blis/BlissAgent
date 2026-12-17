@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from blissagent.ai.runtime import AIServices
 from blissagent.config import Settings
 from blissagent.common.db import Database
 from blissagent.common.security import PasswordHasher, TokenService
@@ -17,9 +18,12 @@ class AppContainer:
     password_hasher: PasswordHasher
     token_service: TokenService
     login_throttle: LoginThrottle
+    ai: AIServices | None = None
 
 
-def build_container(settings: Settings) -> AppContainer:
+def build_container(
+    settings: Settings, *, ai: AIServices | None = None
+) -> AppContainer:
     return AppContainer(
         settings=settings,
         database=Database(settings.database_url),
@@ -33,4 +37,5 @@ def build_container(settings: Settings) -> AppContainer:
             max_failures=settings.login_max_failures,
             lockout_minutes=settings.login_lockout_minutes,
         ),
+        ai=ai,
     )

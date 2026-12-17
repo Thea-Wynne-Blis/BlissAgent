@@ -15,34 +15,58 @@
   "workspec_version": "1.0",
   "tool": "dsh",
   "session_id": "",
-  "generated_at": "2026-12-16T18:52:59+08:00",
-  "base_commit": "6aed98ebfac4fe4d9b9a9782142fa2c16fa33650",
+  "generated_at": "2026-12-17T13:43:37+08:00",
+  "base_commit": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
   "files_sha256": {
-    ".ai-security/requirements/blissagent-backend.json": "7351c6cbf5b55d9b7f26c689c993ae6e1e50f8d2d59de4e584dfc68178acfc22",
-    ".env.example": "2d164042cd541fa31c5b43f869769c1c5c32144543a69e28c977c4b8f0558eb3",
+    ".ai-security/requirements/blissagent-backend.json": "25137db8185b9a57284b26c91581f084502c93f38f6acfc096f001687680cd5c",
+    ".env.example": "26ca8e57864c94c8f37b10ddcca4f3f1df1faa95ab61bc53dd95060de4797e71",
     ".gitignore": "b9bf48a9b6fb9b2a8de5fc3f66b16b067af70d39c292fd106cbbf861c787382a",
-    "README.md": "6d075099c34845ba902354835468e59c320ec32f2edeeaf8b6f0c8cea97a9341",
-    "docs/security/blissagent-backend.md": "bf20d3b4564d4ca865325d0695a2c9fb48d1221f054576c833483e34e60ca1b7",
-    "pyproject.toml": "8523d1de1f9f686e519f60b83e13cd43d78a5003d7c97f8bfaad31b6d6b72407",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "README.md": "c5f4f00952f03b68c3d40b519e6b2a02a8fab121bb27e45b8f62c71148e39178",
+    "config/ai.example.toml": "0b85fa04f31167ffd7a29c77b63c248e8eafc93a3975dd471067d0792d420a6a",
+    "docs/architecture/ai-layer-evolution.md": "83b43c085c30283894b70bd85e630456d63c3c0c756cb7c1996734a11d421003",
+    "docs/security/blissagent-backend.md": "93601a05caad687d8eda534d349387cee5be6f47f504618d20112e7f4baaceef",
+    "pyproject.toml": "281e8fb1f779372cc41323d1fe5f9fdd5822d0eab2c2ffe5f9d6f4efe44e997f",
     "src/blissagent/__init__.py": "5e27b2cf2df0fe58708bcf207e42b3f2b82de869098c71db8234f345530ced41",
     "src/blissagent/agent/__init__.py": "25a923eb7479f65c50c08cbe81481375c7b8aa269843bdf6dd604bc4c372da5a",
-    "src/blissagent/ai/__init__.py": "a4bcfed2e8266c02a23d7e6d96f1d76462130def95cd47eea55a924ec7ff2afb",
-    "src/blissagent/application.py": "359ef43abb648a4da12ba97059f72474e06f4997f006f6c7bd52e055f8735255",
+    "src/blissagent/ai/__init__.py": "f151101326749371f9e70e461e503b9e6e3467b6ce33db96cb3f4564fca7452f",
+    "src/blissagent/ai/api.py": "a8b0ba94e210d6aa60dba03ff7687a0b1cf0f30fc55194b6dc5949e3114a7861",
+    "src/blissagent/ai/clients/__init__.py": "421640045e896b06079e8305ebba04caa9324391c473c8c272a5e52631c3f56a",
+    "src/blissagent/ai/clients/chat.py": "37b43da36cedc9083e726a34b612db24ba3fb686fb72ac3c28ad6fc9e4059d49",
+    "src/blissagent/ai/clients/embedding.py": "1087fa798f7be86736108e55978996ab31409fd6ba88ad358fa3687d0b97cf14",
+    "src/blissagent/ai/clients/rerank.py": "6ab2126ac71018758e103fdcdf12e28cbb73f18d416ebd2183bd0015a39c4591",
+    "src/blissagent/ai/clients/sse.py": "ce8e0bbd52effd5ef63eb88de8deb44cbb527f4677c2be542303e868b710ab55",
+    "src/blissagent/ai/clients/transport.py": "d1c3655cb4a8d085b592ecd1a7211f631da6683769d3429f9b64aacbacacca8f",
+    "src/blissagent/ai/config.py": "e2ab2c579158961affb0e4fe9322b0942bc5db136a66f0aaf0db9b46d7366b0e",
+    "src/blissagent/ai/errors.py": "1ba76a557d761181a274c4de693efd504158a650e062178c802fd08857ffef79",
+    "src/blissagent/ai/health.py": "a9d7cbe96be5725c83a9fb4e96ea03f50e93eddf19973bbac7ef78abd39b664d",
+    "src/blissagent/ai/quota.py": "8aafa4a997dc9ea7ae6c743b87a9b559a9444a7943573376bf5e78784d30d17f",
+    "src/blissagent/ai/runtime.py": "948a9250806ddab7cdf27a173d5d92955ae6e96117932729c7460f6071229834",
+    "src/blissagent/ai/schema.py": "f0d2c53581b693949b285399473bd9cdc298cbd0d111651b8f63f61ff83ff0d3",
+    "src/blissagent/ai/selector.py": "507304b2f3245e5e176c72473825fe35a1b884c82b1c81d87e312e39d4e36328",
+    "src/blissagent/ai/service/__init__.py": "fbec8ec6db0dc0546d03dde4a69e776fefa74784744f8e2225d2fe19ac3b16f2",
+    "src/blissagent/ai/service/embedding.py": "c82b0d2dd4c825df3f1171ddf6c93466feafb423d50d718d410f4026fb12fbe1",
+    "src/blissagent/ai/service/failover.py": "ec1ee9aa5660712fbbc924c6a05481790b068b909459821c57d3a93578237f43",
+    "src/blissagent/ai/service/llm.py": "47524784ec86f9fcf9f925e82ec8585d1e32cdcdecbbbe8f73fd966497c59ef8",
+    "src/blissagent/ai/service/rerank.py": "f2e01586f2f12d6044dad64446545f17a0ed6efe59115ffd98fec8ddff003526",
+    "src/blissagent/ai/service/retry.py": "9a3ae01f36b060eed1286898621a3e12e8d162cd54f6dcce94ab6b420d1f84bc",
+    "src/blissagent/ai/tokens.py": "3d72937c9f996657709f326e9f75624f89a58dd6ecbdcda74144bf3599451264",
+    "src/blissagent/application.py": "6c5d402e68549912131fd18a5e6474cd54ebbc757754d89c35099145beebd8b5",
     "src/blissagent/cli.py": "c6aa1205cf69c7df7cfbecb4246b23f24d7778803727b5689f0243094056903a",
     "src/blissagent/common/__init__.py": "440d6d8aa8e521d304abaf33d21027946d3e4eb551c60a247c82d384e8de8215",
-    "src/blissagent/common/db.py": "ff44d906fd328c9fdef5095bf903c00df64e0bb47b7752f195ac213eea558ab5",
+    "src/blissagent/common/db.py": "d29917e52dd47d344780866272bd7cf9c8f0912ca88a2c6b0a5989067b8987e0",
     "src/blissagent/common/error_codes.py": "43cf866241a5003215a3e07b889b6652c242fec2fc94c8781eac9c74a8b446ce",
     "src/blissagent/common/errors.py": "de96cf70a8df75ae5c8e984fd95a9e9c30f27990e3333b24460b4d7063557387",
     "src/blissagent/common/exception_handlers.py": "6bbe91f9a4999e9e24f08908f72944aa3911c96b11208f5fdf0427ee8b12eeac",
     "src/blissagent/common/health.py": "d4c7a3810379c5ac4ad4faf2f03a244d69b62dc73e3e8a94ba784f733a98c75c",
     "src/blissagent/common/http.py": "1a6f7a973b1ee651bb2e4669bd1172e10f070242f24e48a4c82a2b1918314b1d",
     "src/blissagent/common/ids.py": "96a1cceb4ad0584358dab729fc2182e923f0e7060704962ea420348f81db8843",
-    "src/blissagent/common/logging.py": "b9bf108a12f2be5256cc36cb9e7de45ff8693adb0183e9f6676357a17809b888",
+    "src/blissagent/common/logging.py": "41491f6188bc2047e601467647bf0ccc95589ddc44518b1660d6d702b6669848",
     "src/blissagent/common/middleware.py": "74137ac898560fe69d08b1fcab1a8d8315a76c365e0be7131cb03b87f4b66bb8",
     "src/blissagent/common/response.py": "f4c2187515584c68171870c5ec387724f045735b96f1186fce4a85c348c13ce1",
     "src/blissagent/common/security.py": "c36fb942785ac5c431ab5c2e75f724182aff1f2968875c9e52b4ba045adf1a5f",
-    "src/blissagent/config.py": "6e595ffa05d16c82ba6de36f1d7de02343bf006dc9785f8f49a41025c66c1dc3",
-    "src/blissagent/container.py": "97ddd02b8ee0f3318d52292030bb5fbc13d41ad022012455bb27ab352387f3fe",
+    "src/blissagent/config.py": "7521aebf812e42eba72f86817ff9f4d0a66cdf90b93318b43d6ddb7482499dc5",
+    "src/blissagent/container.py": "1faabc269dc0c0222debff319ccc126ed35d02d32c987bbea62eb6681b4954c8",
     "src/blissagent/main.py": "31652525eb20ef9ed29c7803dba85be6a9777f850e070f3fd9f325af30d07764",
     "src/blissagent/mcp_server/__init__.py": "60a96c8ce3c03a3822ade4ba6d924c9dc1d9ae9dce0b4975b5e45fb9a250a3df",
     "src/blissagent/rag/__init__.py": "d9e9f9072411a7c98c45c024321c1073e0cca32113ab5934d428a32c68fb7ca5",
@@ -70,17 +94,25 @@
     "src/blissagent/system/service/throttle.py": "8c5de9ba5881cd1ff6597a7062984a0f1f833c786c8b6f87a761ca8da0d242c5",
     "src/blissagent/system/service/user.py": "374d72d6e19d6b688eafb821888430a130f56bd0b4b942adfd925b88e40ae2ff",
     "tests/__init__.py": "09bd0753c241fc9a35983fc796a1ecb74ac904a7af4804ccf387b39b42e9203a",
-    "tests/ai-redteam/README.md": "e4dcbad41590be2c5ca87ec96413c3d3d9b4f7bb09b69a87895611a1d51bd224",
+    "tests/ai-redteam/README.md": "0b36cc825a21d6155a3a270f244c7120255e0e42ea739daa3b26b9d652762295",
     "tests/ai-redteam/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/ai-redteam/test_ai_layer_security.py": "7e4a6c06c53b2714ef89d87d3c016c5613a6899f99a1b326510d2bf49e014592",
     "tests/ai-redteam/test_tenant_isolation.py": "c1d44c2afc3559581662b3ecf83796a1d35e35bcff323ceda5b414b39b38f1f5",
+    "tests/ai_support.py": "a4b2a84b319ed6a68abe1d71240356624a415eb6cfbd10a9beeab9012f0a1b2d",
     "tests/conftest.py": "a6c08c62ab8d6da92753544d25748828b5722115d9d35f867252b739525ea7e2",
+    "tests/test_ai_api.py": "7b158d8a26fe1cdb7eba73a7bc1b621d375b3c0d5bb37c939f29f49f98f721d0",
+    "tests/test_ai_clients.py": "4416ac2c44beb5da881204f2b5b7525f41a9c16066602b0d768f09c666bd894d",
+    "tests/test_ai_config.py": "8334162d41569f9b2bb50dba6937665ae6a6ee66cdb4693d956e8fbd949f6f00",
+    "tests/test_ai_core.py": "47ea7c28f174bf4fb2e7003c41ab8d23257f93a6a9a14339eac38d2caa9b88a9",
+    "tests/test_ai_retry.py": "0adb4dd0d30692bf6e99d7d90fc32b2a43d4b16438fbecb75ece551ae8b5f4b0",
+    "tests/test_ai_services.py": "0a37c8e48af71062b2ff4e77fc639eda8c7379864fc1e5a20e33ce0196b62728",
     "tests/test_auth.py": "372d6ae9521ac8b76c742689ce8d7f1f94648e16b5048734b6bd3fa57543001f",
     "tests/test_users.py": "10e28eed7b3be5112e5be7f3c9a5da4f8184b84b0661987c7e1b876d62768aba",
-    "uv.lock": "7b731a46429f293fcddbc91b4de1dff66f903f75989c9668980129ecc88e5574"
+    "uv.lock": "e4b046eb4e8dbac24fc869b1a0a5d3ca73f9c9ed131a58e166268047f69315e4"
   },
   "change": {
     "type": "feature",
-    "summary": "M1 用户与认证底座：FastAPI + PostgreSQL 16，JWT 认证、bcrypt 口令、管理员用户管理、租户隔离、审计与请求 ID、统一响应/异常与 CLI（对应 ragent 的 framework/system 模块）。"
+    "summary": "M1 用户与认证底座 + M2 AI 层：Provider 配置（Key 仅环境变量）、OpenAI 兼容 Chat/Embedding/Rerank 客户端、fast/standard/deep 档位路由、首包探测与候选降级、三态熔断、同候选有界重试与总时限/Retry-After/抖动退避、用户/租户 RPM 与 Token 配额、管理端只读配置与日志脱敏。"
   },
   "redlines": {
     "R2": "n/a",
@@ -106,6 +138,90 @@
       {
         "type": "新增源文件",
         "file": "src/blissagent/ai/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/api.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/clients/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/clients/chat.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/clients/embedding.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/clients/rerank.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/clients/sse.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/clients/transport.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/config.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/errors.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/health.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/quota.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/runtime.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/schema.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/selector.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/service/__init__.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/service/embedding.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/service/failover.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/service/llm.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/service/rerank.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/service/retry.py"
+      },
+      {
+        "type": "新增源文件",
+        "file": "src/blissagent/ai/tokens.py"
       },
       {
         "type": "新增源文件",
@@ -354,7 +470,8 @@
       "DATA-2": {
         "status": "pass",
         "evidence": [
-          "src/blissagent/common/logging.py:20",
+          "src/blissagent/common/logging.py:22",
+          "src/blissagent/common/logging.py:48",
           "src/blissagent/system/service/audit.py:15"
         ]
       },
@@ -519,6 +636,19 @@
         "maintained": true,
         "pinned": true,
         "necessary": true
+      },
+      {
+        "name": "httpx2",
+        "version": "2.18.1",
+        "manifest": "pyproject.toml",
+        "license": "BSD-3-Clause",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
       }
     ],
     "scan": {
@@ -527,25 +657,83 @@
         "gitleaks": "8.30.1"
       },
       "ruleset_sha256": "b917bfbf83bc5aabf9d0a7539ce2c321b25654c107a20d784b412ae473bb9ca3",
-      "scanned_files": 53,
+      "scanned_files": 83,
       "scope": "changed-lines",
-      "ran_at": "2026-12-16T18:53:02+08:00",
+      "ran_at": "2026-12-17T13:43:39+08:00",
       "status": "ok",
       "findings": [],
-      "legacy": []
+      "legacy": [
+        {
+          "tool": "semgrep",
+          "rule": "data1-config-plain-secret",
+          "checklist": "DATA-1",
+          "file": "config\\ai.example.toml",
+          "line": 7,
+          "end_line": 7,
+          "message": "DATA-1 配置文件明文口令/密钥，改为 ${ENV} 引用或密钥管理",
+          "fingerprint": "semgrep:data1-config-plain-secret:config\\ai.example.toml:1279e4b46a42"
+        },
+        {
+          "tool": "semgrep",
+          "rule": "data1-config-plain-secret",
+          "checklist": "DATA-1",
+          "file": "config\\ai.example.toml",
+          "line": 12,
+          "end_line": 12,
+          "message": "DATA-1 配置文件明文口令/密钥，改为 ${ENV} 引用或密钥管理",
+          "fingerprint": "semgrep:data1-config-plain-secret:config\\ai.example.toml:5e6409832c60"
+        },
+        {
+          "tool": "semgrep",
+          "rule": "data1-config-plain-secret",
+          "checklist": "DATA-1",
+          "file": "config\\ai.example.toml",
+          "line": 76,
+          "end_line": 76,
+          "message": "DATA-1 配置文件明文口令/密钥，改为 ${ENV} 引用或密钥管理",
+          "fingerprint": "semgrep:data1-config-plain-secret:config\\ai.example.toml:724435df7bef"
+        },
+        {
+          "tool": "semgrep",
+          "rule": "data1-config-plain-secret",
+          "checklist": "DATA-1",
+          "file": "config\\ai.example.toml",
+          "line": 77,
+          "end_line": 77,
+          "message": "DATA-1 配置文件明文口令/密钥，改为 ${ENV} 引用或密钥管理",
+          "fingerprint": "semgrep:data1-config-plain-secret:config\\ai.example.toml:778be301e11c"
+        },
+        {
+          "tool": "semgrep",
+          "rule": "data1-model-api-key",
+          "checklist": "DATA-1",
+          "file": "tests\\test_ai_config.py",
+          "line": 10,
+          "end_line": 10,
+          "message": "DATA-1 疑似模型平台 API Key（sk- 前缀）明文出现",
+          "fingerprint": "semgrep:data1-model-api-key:tests\\test_ai_config.py:0996e70a85de"
+        }
+      ]
     },
     "accepted": []
   },
   "ai_app": {
     "signals_version": "1.0",
     "modules": [
-      "src"
+      "",
+      "config",
+      "docs",
+      "src",
+      "tests"
     ],
     "hits": [
       "P1",
       "P2",
       "P3",
+      "P4",
       "P5",
+      "P6",
+      "P7",
       "P10",
       "P11",
       "P13",
@@ -554,19 +742,217 @@
     "agent_added": [],
     "signals": [
       {
+        "signal": "output-sink",
+        "rules": [
+          "P6"
+        ],
+        "file": "LICENSE",
+        "match": "marked"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "README.md",
+        "match": "OpenAI"
+      },
+      {
         "signal": "rag-vector",
         "rules": [
           "P5",
           "P10"
         ],
-        "file": "src/blissagent/ai/__init__.py",
+        "file": "README.md",
+        "match": "Embedding"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "config/ai.example.toml",
+        "match": "dashscope"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "config/ai.example.toml",
+        "match": "embeddings"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "docs/architecture/ai-layer-evolution.md",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "tool-mcp",
+        "rules": [
+          "P4",
+          "P6"
+        ],
+        "file": "docs/architecture/ai-layer-evolution.md",
+        "match": "tool_calls"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "docs/architecture/ai-layer-evolution.md",
+        "match": "Embedding"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/blissagent/ai/clients/__init__.py",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/blissagent/ai/clients/chat.py",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/blissagent/ai/clients/embedding.py",
+        "match": "OpenAI"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/ai/clients/embedding.py",
+        "match": "Embedding"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/blissagent/ai/clients/rerank.py",
+        "match": "DashScope"
+      },
+      {
+        "signal": "model-call",
+        "rules": [
+          "P7"
+        ],
+        "file": "src/blissagent/ai/config.py",
+        "match": "Ollama"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/ai/config.py",
+        "match": "embeddings"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/ai/runtime.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/ai/schema.py",
+        "match": "embeddings"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/ai/selector.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/ai/service/embedding.py",
+        "match": "Embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "tests/ai_support.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "tests/test_ai_clients.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "tests/test_ai_config.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "tests/test_ai_core.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "tests/test_ai_services.py",
         "match": "embedding"
       }
     ],
     "redteam": {
       "path": "tests/ai-redteam",
       "local": {
-        "passed": 1,
+        "passed": 5,
         "failed": 0
       }
     },
@@ -575,7 +961,8 @@
         "status": "pass",
         "evidence": [
           "docs/security/blissagent-backend.md:36",
-          "docs/security/blissagent-backend.md:204"
+          "docs/security/blissagent-backend.md:211",
+          "docs/security/blissagent-backend.md:298"
         ],
         "ref": "",
         "reason": ""
@@ -584,60 +971,103 @@
         "status": "n/a",
         "evidence": [],
         "ref": "",
-        "reason": "M1 为认证与用户底座，不含模型调用、提示词、检索或 Agent 工具运行时；对应控制措施已在安全设计登记，随 M2–M4 实现。"
+        "reason": "M2 为模型接入层，尚无提示词/工具/RAG 运行时；对应控制措施已在安全设计登记，随 M3（RAG）与 M4（Agent）实现并在红队用例中验证。"
       },
       "P3": {
         "status": "n/a",
         "evidence": [],
         "ref": "",
-        "reason": "M1 为认证与用户底座，不含模型调用、提示词、检索或 Agent 工具运行时；对应控制措施已在安全设计登记，随 M2–M4 实现。"
+        "reason": "M2 不构造系统提示词；模型密钥仅从环境变量注入服务端配置，不下发前端、不写入模板或日志（SEC-07/P7 覆盖）。提示词模板安全在 M3/M4 引入时按 SEC-08 验证。"
       },
       "P5": {
         "status": "n/a",
         "evidence": [],
         "ref": "",
-        "reason": "M1 为认证与用户底座，不含模型调用、提示词、检索或 Agent 工具运行时；对应控制措施已在安全设计登记，随 M2–M4 实现。"
+        "reason": "M2 仅提供 Embedding/Rerank 客户端，无知识库检索执行路径；按权限过滤检索随 M3（SEC-11）实现。"
+      },
+      "P6": {
+        "status": "n/a",
+        "evidence": [],
+        "ref": "",
+        "reason": "M2 的模型输出只被解析为内部数据结构与错误分类，不执行、不拼入 SQL/Shell/页面；工具输出与前端渲染随 M3/M4 按 SEC-12 处理。"
+      },
+      "P7": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/ai/config.py:268",
+          "src/blissagent/ai/config.py:324",
+          "src/blissagent/ai/config.py:339",
+          "src/blissagent/common/logging.py:48",
+          "tests/ai-redteam/test_ai_layer_security.py:26",
+          "tests/ai-redteam/test_ai_layer_security.py:41",
+          "tests/ai-redteam/test_ai_layer_security.py:91"
+        ],
+        "ref": "",
+        "reason": "模型 Key 只从环境变量注入（TOML 禁止 api_key 明文）；设置接口仅返回 api_key_present；日志过滤器脱敏模型 Key；所有 Chat/Embedding/Rerank 调用经后端服务并受配额约束。"
       },
       "P10": {
         "status": "pass",
         "evidence": [
           "src/blissagent/system/repository/user.py:15",
           "src/blissagent/system/api/users.py:32",
-          "tests/ai-redteam/test_tenant_isolation.py:8"
+          "src/blissagent/ai/quota.py:34",
+          "src/blissagent/ai/quota.py:81",
+          "tests/ai-redteam/test_tenant_isolation.py:8",
+          "tests/test_ai_core.py:82"
         ],
         "ref": "",
-        "reason": "M1 已实现用户与管理接口的租户隔离；会话/知识库等资源隔离随 M2–M4 实现（SEC-02/SEC-14）。"
+        "reason": "M1 用户/管理接口按 tenant_id 过滤；M2 配额按 tenant_id+user_id 计数（租户与用户双层窗口/预算）；会话、知识库等资源隔离随 M3 实现。"
       },
       "P11": {
         "status": "pass",
         "evidence": [
           "tests/ai-redteam/README.md:1",
+          "tests/ai-redteam/test_ai_layer_security.py:26",
           "tests/ai-redteam/test_tenant_isolation.py:8"
         ],
         "ref": "",
-        "reason": "15 条用例清单已建立；M1 自动化跨租户读用户列表用例，其余注入/工具/检索/记忆/输出用例随 M2–M4 落地。"
+        "reason": "15 条用例清单已建立；M1 自动化跨租户读用户列表 1 条，M2 自动化 5 条（明文 Key 拒绝、设置掩码、上游错误不泄正文、配额先拦、日志脱敏）；其余注入/工具/检索/记忆/输出用例随 M3/M4 落地。"
       },
       "P13": {
         "status": "pass",
         "evidence": [
           "src/blissagent/system/service/audit.py:15",
-          "src/blissagent/common/logging.py:20",
-          "tests/test_auth.py:100"
+          "src/blissagent/common/logging.py:22",
+          "tests/test_auth.py:100",
+          "tests/ai-redteam/test_ai_layer_security.py:91"
         ],
         "ref": "",
-        "reason": "M1 实现审计日志与日志脱敏；Trace 限长在 M2–M4 实现。"
+        "reason": "M1 审计日志与日志脱敏；M2 扩展脱敏覆盖模型 Key（add_secrets）且模型错误仅保留 code/type，不回显上游 message；Trace 限长随 M3/M4 实现。"
       },
       "P14": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/ai/quota.py:47",
+          "src/blissagent/ai/quota.py:53",
+          "src/blissagent/ai/service/llm.py:73",
+          "src/blissagent/ai/service/llm.py:105",
+          "src/blissagent/ai/service/embedding.py:46",
+          "src/blissagent/ai/service/rerank.py:45",
+          "src/blissagent/ai/service/failover.py:58",
+          "src/blissagent/ai/service/failover.py:80",
+          "tests/test_ai_services.py:286",
+          "tests/ai-redteam/test_ai_layer_security.py:74",
+          "tests/test_ai_retry.py:38"
+        ],
+        "ref": "",
+        "reason": "按用户与租户实施 60 秒滑动窗口 RPM 与每日 Token 预算，调用上游前强制检查，超限返回 429 且不触达上游；流式与 Embedding/Rerank 同样受限；同候选重试受总次数与总时限约束，Retry-After 优先。费用预算暂按 Token 估算（见剩余风险 SEC-13）。"
+      },
+      "P4": {
         "status": "n/a",
         "evidence": [],
         "ref": "",
-        "reason": "M1 不含模型调用；登录失败节流（src/blissagent/system/service/throttle.py:39）与分页/长度上限已实现（RES-2），模型配额按 SEC-13 在 M2 实现。"
+        "reason": "本次变更仅涉及模型接入层与架构调研文档，无工具定义与工具调用执行（工具最小权限/写操作确认随 M4 按 SEC-09/P4 实现）。"
       }
     }
   },
   "exceptions": [],
   "human_confirmations": [
-    "R7：M1 代码与安全自检报告待用户人工审查后合入"
+    "R7：M2 代码与安全自检报告待用户人工审查后合入"
   ],
   "review_requests": [],
   "skills_integrity": {

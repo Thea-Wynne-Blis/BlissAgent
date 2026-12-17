@@ -8,6 +8,9 @@ from typing import AsyncIterator
 from fastapi import FastAPI
 
 from blissagent import __version__
+from blissagent.ai.api import router as ai_router
+from blissagent.ai.config import load_ai_settings
+from blissagent.ai.runtime import AIServices, build_ai_services
 from blissagent.common.exception_handlers import register_exception_handlers
 from blissagent.common.health import router as health_router
 from blissagent.common.logging import configure_logging
@@ -19,14 +22,25 @@ from blissagent.system.api import router as system_router
 from blissagent.system.api.deps import build_user_service
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None, *, ai: AIServices | None = None
+) -> FastAPI:
     app_settings = settings or Settings()
     app_settings.validate_runtime()
-    configure_logging(app_settings)
+    ai_settings = (
+        ai.settings
+        if ai is not None
+        else load_ai_settings(app_settings.ai_config_file)
+    )
+    configure_logging(app_settings, extra_secrets=ai_settings.secret_values())
+    owns_ai = ai is None and bool(app_settings.ai_config_file)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        container = build_container(app_settings)
+        ai_services = ai
+        if ai_services is None and owns_ai:
+            ai_services = build_ai_services(ai_settings)
+        container = build_container(app_settings, ai=ai_services)
         try:
             container.database.create_all()
             app.state.container = container
@@ -40,6 +54,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 session.close()
             yield
         finally:
+            if owns_ai and container.ai is not None:
+                await container.ai.aclose()
             container.database.dispose()
 
     docs_enabled = (
@@ -58,4 +74,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     register_exception_handlers(app)
     app.include_router(health_router, prefix=app_settings.api_prefix)
     app.include_router(system_router, prefix=app_settings.api_prefix)
+    app.include_router(ai_router, prefix=app_settings.api_prefix)
     return app

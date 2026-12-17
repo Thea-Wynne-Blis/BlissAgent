@@ -19,7 +19,8 @@ def build_engine(url: str) -> Engine:
         or parsed.drivername != "postgresql+psycopg"
     ):
         raise RuntimeError("仅支持 PostgreSQL 数据库（postgresql+psycopg://）")
-    return create_engine(url, pool_pre_ping=True)
+    # connect_timeout 让不可达的数据库快速失败，而不是让请求线程无限等待
+    return create_engine(url, pool_pre_ping=True, connect_args={"connect_timeout": 10})
 
 
 class Database:

@@ -45,6 +45,7 @@ class Settings(BaseSettings):
     bootstrap_admin_password: str = ""
 
     docs_enabled: bool = True
+    ai_config_file: str = ""
 
     def validate_runtime(self) -> None:
         if len(self.jwt_secret) < 32:

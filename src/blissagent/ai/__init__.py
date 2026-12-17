@@ -1,1 +1,1 @@
-"""AI layer: model providers, routing, embedding, rerank, VLM (to be implemented)."""
+"""AI 能力层：Provider 配置、模型客户端、档位路由、熔断与配额。"""
