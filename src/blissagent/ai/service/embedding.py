@@ -5,12 +5,9 @@ from __future__ import annotations
 from blissagent.ai.clients.embedding import embed_texts
 from blissagent.ai.clients.transport import HttpTransport
 from blissagent.ai.errors import AIConfigError, ModelCallFailed
-from blissagent.ai.health import ModelHealthStore
-from blissagent.ai.quota import QuotaManager
 from blissagent.ai.schema import Principal
 from blissagent.ai.selector import ModelSelector, RouteTarget
-from blissagent.ai.service.failover import CandidateFailover
-from blissagent.ai.service.retry import RetryPolicy
+from blissagent.ai.service.failover import CandidateController, CandidateFailover
 from blissagent.ai.tokens import estimate_text_tokens
 
 
@@ -19,18 +16,16 @@ class EmbeddingService:
         self,
         selector: ModelSelector,
         transport: HttpTransport,
-        health: ModelHealthStore,
-        quota: QuotaManager,
-        retry: RetryPolicy,
+        controller: CandidateController,
+        failover: CandidateFailover,
         *,
         max_batch_size: int = 64,
     ) -> None:
         self._selector = selector
         self._transport = transport
-        self._health = health
-        self._quota = quota
+        self._controller = controller
+        self._failover = failover
         self._max_batch_size = max(1, max_batch_size)
-        self._failover = CandidateFailover(health, quota, retry)
 
     async def embed(
         self,
@@ -43,7 +38,7 @@ class EmbeddingService:
             return []
         if any(not isinstance(text, str) for text in texts):
             raise AIConfigError("Embedding 输入必须是字符串列表")
-        self._quota.check(principal)
+        self._controller.check_quota(principal)
         targets = self._selector.embedding_targets(preferred_model_id)
         if not targets:
             raise ModelCallFailed()

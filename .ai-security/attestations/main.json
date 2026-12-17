@@ -15,109 +15,113 @@
   "workspec_version": "1.0",
   "tool": "dsh",
   "session_id": "",
-  "generated_at": "2026-12-17T13:43:37+08:00",
-  "base_commit": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+  "generated_at": "2026-12-17T15:16:09+08:00",
+  "base_commit": "416befe6b936eb80e8df9c4bfb5b1171c2fa21c9",
   "files_sha256": {
-    ".ai-security/requirements/blissagent-backend.json": "25137db8185b9a57284b26c91581f084502c93f38f6acfc096f001687680cd5c",
-    ".env.example": "26ca8e57864c94c8f37b10ddcca4f3f1df1faa95ab61bc53dd95060de4797e71",
-    ".gitignore": "b9bf48a9b6fb9b2a8de5fc3f66b16b067af70d39c292fd106cbbf861c787382a",
-    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
-    "README.md": "c5f4f00952f03b68c3d40b519e6b2a02a8fab121bb27e45b8f62c71148e39178",
-    "config/ai.example.toml": "0b85fa04f31167ffd7a29c77b63c248e8eafc93a3975dd471067d0792d420a6a",
-    "docs/architecture/ai-layer-evolution.md": "83b43c085c30283894b70bd85e630456d63c3c0c756cb7c1996734a11d421003",
-    "docs/security/blissagent-backend.md": "93601a05caad687d8eda534d349387cee5be6f47f504618d20112e7f4baaceef",
-    "pyproject.toml": "281e8fb1f779372cc41323d1fe5f9fdd5822d0eab2c2ffe5f9d6f4efe44e997f",
-    "src/blissagent/__init__.py": "5e27b2cf2df0fe58708bcf207e42b3f2b82de869098c71db8234f345530ced41",
-    "src/blissagent/agent/__init__.py": "25a923eb7479f65c50c08cbe81481375c7b8aa269843bdf6dd604bc4c372da5a",
-    "src/blissagent/ai/__init__.py": "f151101326749371f9e70e461e503b9e6e3467b6ce33db96cb3f4564fca7452f",
-    "src/blissagent/ai/api.py": "a8b0ba94e210d6aa60dba03ff7687a0b1cf0f30fc55194b6dc5949e3114a7861",
-    "src/blissagent/ai/clients/__init__.py": "421640045e896b06079e8305ebba04caa9324391c473c8c272a5e52631c3f56a",
-    "src/blissagent/ai/clients/chat.py": "37b43da36cedc9083e726a34b612db24ba3fb686fb72ac3c28ad6fc9e4059d49",
-    "src/blissagent/ai/clients/embedding.py": "1087fa798f7be86736108e55978996ab31409fd6ba88ad358fa3687d0b97cf14",
-    "src/blissagent/ai/clients/rerank.py": "6ab2126ac71018758e103fdcdf12e28cbb73f18d416ebd2183bd0015a39c4591",
-    "src/blissagent/ai/clients/sse.py": "ce8e0bbd52effd5ef63eb88de8deb44cbb527f4677c2be542303e868b710ab55",
-    "src/blissagent/ai/clients/transport.py": "d1c3655cb4a8d085b592ecd1a7211f631da6683769d3429f9b64aacbacacca8f",
-    "src/blissagent/ai/config.py": "e2ab2c579158961affb0e4fe9322b0942bc5db136a66f0aaf0db9b46d7366b0e",
-    "src/blissagent/ai/errors.py": "1ba76a557d761181a274c4de693efd504158a650e062178c802fd08857ffef79",
-    "src/blissagent/ai/health.py": "a9d7cbe96be5725c83a9fb4e96ea03f50e93eddf19973bbac7ef78abd39b664d",
-    "src/blissagent/ai/quota.py": "8aafa4a997dc9ea7ae6c743b87a9b559a9444a7943573376bf5e78784d30d17f",
-    "src/blissagent/ai/runtime.py": "948a9250806ddab7cdf27a173d5d92955ae6e96117932729c7460f6071229834",
-    "src/blissagent/ai/schema.py": "f0d2c53581b693949b285399473bd9cdc298cbd0d111651b8f63f61ff83ff0d3",
-    "src/blissagent/ai/selector.py": "507304b2f3245e5e176c72473825fe35a1b884c82b1c81d87e312e39d4e36328",
-    "src/blissagent/ai/service/__init__.py": "fbec8ec6db0dc0546d03dde4a69e776fefa74784744f8e2225d2fe19ac3b16f2",
-    "src/blissagent/ai/service/embedding.py": "c82b0d2dd4c825df3f1171ddf6c93466feafb423d50d718d410f4026fb12fbe1",
-    "src/blissagent/ai/service/failover.py": "ec1ee9aa5660712fbbc924c6a05481790b068b909459821c57d3a93578237f43",
-    "src/blissagent/ai/service/llm.py": "47524784ec86f9fcf9f925e82ec8585d1e32cdcdecbbbe8f73fd966497c59ef8",
-    "src/blissagent/ai/service/rerank.py": "f2e01586f2f12d6044dad64446545f17a0ed6efe59115ffd98fec8ddff003526",
-    "src/blissagent/ai/service/retry.py": "9a3ae01f36b060eed1286898621a3e12e8d162cd54f6dcce94ab6b420d1f84bc",
-    "src/blissagent/ai/tokens.py": "3d72937c9f996657709f326e9f75624f89a58dd6ecbdcda74144bf3599451264",
-    "src/blissagent/application.py": "6c5d402e68549912131fd18a5e6474cd54ebbc757754d89c35099145beebd8b5",
-    "src/blissagent/cli.py": "c6aa1205cf69c7df7cfbecb4246b23f24d7778803727b5689f0243094056903a",
-    "src/blissagent/common/__init__.py": "440d6d8aa8e521d304abaf33d21027946d3e4eb551c60a247c82d384e8de8215",
-    "src/blissagent/common/db.py": "d29917e52dd47d344780866272bd7cf9c8f0912ca88a2c6b0a5989067b8987e0",
-    "src/blissagent/common/error_codes.py": "43cf866241a5003215a3e07b889b6652c242fec2fc94c8781eac9c74a8b446ce",
-    "src/blissagent/common/errors.py": "de96cf70a8df75ae5c8e984fd95a9e9c30f27990e3333b24460b4d7063557387",
-    "src/blissagent/common/exception_handlers.py": "6bbe91f9a4999e9e24f08908f72944aa3911c96b11208f5fdf0427ee8b12eeac",
-    "src/blissagent/common/health.py": "d4c7a3810379c5ac4ad4faf2f03a244d69b62dc73e3e8a94ba784f733a98c75c",
-    "src/blissagent/common/http.py": "1a6f7a973b1ee651bb2e4669bd1172e10f070242f24e48a4c82a2b1918314b1d",
-    "src/blissagent/common/ids.py": "96a1cceb4ad0584358dab729fc2182e923f0e7060704962ea420348f81db8843",
-    "src/blissagent/common/logging.py": "41491f6188bc2047e601467647bf0ccc95589ddc44518b1660d6d702b6669848",
-    "src/blissagent/common/middleware.py": "74137ac898560fe69d08b1fcab1a8d8315a76c365e0be7131cb03b87f4b66bb8",
-    "src/blissagent/common/response.py": "f4c2187515584c68171870c5ec387724f045735b96f1186fce4a85c348c13ce1",
-    "src/blissagent/common/security.py": "c36fb942785ac5c431ab5c2e75f724182aff1f2968875c9e52b4ba045adf1a5f",
-    "src/blissagent/config.py": "7521aebf812e42eba72f86817ff9f4d0a66cdf90b93318b43d6ddb7482499dc5",
-    "src/blissagent/container.py": "1faabc269dc0c0222debff319ccc126ed35d02d32c987bbea62eb6681b4954c8",
-    "src/blissagent/main.py": "31652525eb20ef9ed29c7803dba85be6a9777f850e070f3fd9f325af30d07764",
-    "src/blissagent/mcp_server/__init__.py": "60a96c8ce3c03a3822ade4ba6d924c9dc1d9ae9dce0b4975b5e45fb9a250a3df",
-    "src/blissagent/rag/__init__.py": "d9e9f9072411a7c98c45c024321c1073e0cca32113ab5934d428a32c68fb7ca5",
-    "src/blissagent/system/__init__.py": "4bba0615d6ff781ed5033e1d3c95e37a30fb5b0313bbc623d12d7021d18a97fc",
-    "src/blissagent/system/api/__init__.py": "958a06c56a8875a9e10ac77b4c7fd23f77a48cbad3ea55afc67c2c2200a6e572",
-    "src/blissagent/system/api/auth.py": "081da1790c47c70fed15bec65fe4f25c9082d6e2afa014bb06c5c998483335e0",
-    "src/blissagent/system/api/deps.py": "4a46c0f6fec9069069d7de23d7416cdecedf6208fcdd135ddca5a0f5b4734656",
-    "src/blissagent/system/api/users.py": "2036fdded87f4430cd0f8d0b1b61361cbc5b698c65cc4b394245db7b3a3f6bf8",
-    "src/blissagent/system/entity/__init__.py": "9907f0d23efafa26a1c3714d8a2192054e548bfdaab257a52f21bf419dfb16b4",
-    "src/blissagent/system/entity/audit_log.py": "8f23d7fb9b2ac465d7487e667d7e8572804fcd06b03a9550028eb0c6168b017d",
-    "src/blissagent/system/entity/base.py": "d8a81112dd907bc10b61cd2376326f6d4bf6096ab7c5ba967d28372ba53d30a5",
-    "src/blissagent/system/entity/user.py": "0ea18966d636ea09b0539828cf24261b0ebda2b8e89139e5cda30bd5cc5044a8",
-    "src/blissagent/system/repository/__init__.py": "4ceac6b74a331b1189f6c3b1102b218d5e11f43a8918baafd20954ca034d9374",
-    "src/blissagent/system/repository/audit.py": "f123a4dce5891a9cb5b13327192eaf581f4d9f1e1737a56bee595d9205efbb9f",
-    "src/blissagent/system/repository/transaction.py": "35425b1c77c7a8c7d909b98289261894450ec6be0205547b6f1f0664b8852728",
-    "src/blissagent/system/repository/user.py": "ed52a86ac67535778ffa0e3541ce3a2917ed5a018683df8b32a097a78141136d",
-    "src/blissagent/system/schema/__init__.py": "234418dd9e3e46a12d6a901118c435f839bce1d0681f45b1234269d81ceb819a",
-    "src/blissagent/system/schema/auth.py": "5d76849fc948d29d96944984fe09bf53187404e73eaa8acc5ddfaf22df10a03d",
-    "src/blissagent/system/schema/presenters.py": "029a46cefb1ccb0bdcfd22231732d92cb145f5f593b376dcadb3a8b0a7c997a6",
-    "src/blissagent/system/schema/user.py": "b75558c5c640b7f909bacbef562bddfa1a3af27482259ce650b5b61900df516c",
-    "src/blissagent/system/schema/validators.py": "d42f94f4625933833c38a83fb163e1dc31bad72ca95dbd39a1b719e5ea5312f4",
-    "src/blissagent/system/service/__init__.py": "9234e01283cdefb6737ce004e4cd908a3444441a44df8b722b97ea0d2745baaa",
-    "src/blissagent/system/service/audit.py": "1bd123da260f9e49c91dbc7c6668903fd61fe91e34ecc64f4537ef861c36ec41",
-    "src/blissagent/system/service/auth.py": "bd577f50accf385b7f9bc523c81f4eee03bae8e641787dfba5356e4924e8b2be",
-    "src/blissagent/system/service/throttle.py": "8c5de9ba5881cd1ff6597a7062984a0f1f833c786c8b6f87a761ca8da0d242c5",
-    "src/blissagent/system/service/user.py": "374d72d6e19d6b688eafb821888430a130f56bd0b4b942adfd925b88e40ae2ff",
-    "tests/__init__.py": "09bd0753c241fc9a35983fc796a1ecb74ac904a7af4804ccf387b39b42e9203a",
-    "tests/ai-redteam/README.md": "0b36cc825a21d6155a3a270f244c7120255e0e42ea739daa3b26b9d652762295",
-    "tests/ai-redteam/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "tests/ai-redteam/test_ai_layer_security.py": "7e4a6c06c53b2714ef89d87d3c016c5613a6899f99a1b326510d2bf49e014592",
-    "tests/ai-redteam/test_tenant_isolation.py": "c1d44c2afc3559581662b3ecf83796a1d35e35bcff323ceda5b414b39b38f1f5",
-    "tests/ai_support.py": "a4b2a84b319ed6a68abe1d71240356624a415eb6cfbd10a9beeab9012f0a1b2d",
-    "tests/conftest.py": "a6c08c62ab8d6da92753544d25748828b5722115d9d35f867252b739525ea7e2",
-    "tests/test_ai_api.py": "7b158d8a26fe1cdb7eba73a7bc1b621d375b3c0d5bb37c939f29f49f98f721d0",
-    "tests/test_ai_clients.py": "4416ac2c44beb5da881204f2b5b7525f41a9c16066602b0d768f09c666bd894d",
-    "tests/test_ai_config.py": "8334162d41569f9b2bb50dba6937665ae6a6ee66cdb4693d956e8fbd949f6f00",
-    "tests/test_ai_core.py": "47ea7c28f174bf4fb2e7003c41ab8d23257f93a6a9a14339eac38d2caa9b88a9",
-    "tests/test_ai_retry.py": "0adb4dd0d30692bf6e99d7d90fc32b2a43d4b16438fbecb75ece551ae8b5f4b0",
-    "tests/test_ai_services.py": "0a37c8e48af71062b2ff4e77fc639eda8c7379864fc1e5a20e33ce0196b62728",
-    "tests/test_auth.py": "372d6ae9521ac8b76c742689ce8d7f1f94648e16b5048734b6bd3fa57543001f",
-    "tests/test_users.py": "10e28eed7b3be5112e5be7f3c9a5da4f8184b84b0661987c7e1b876d62768aba",
-    "uv.lock": "e4b046eb4e8dbac24fc869b1a0a5d3ca73f9c9ed131a58e166268047f69315e4"
+    ".ai-security/requirements/blissagent-backend.json": "7e4bfb652830622ff888c9621293f8e7c4d896efeea20ddee2e29b605a6dcec2",
+    "README.md": "c825c407178dc5e904f91f7cea8c937c73d0d7a8a8129de01280ab74db1eb9ef",
+    "docs/security/blissagent-backend.md": "62cd6bb5ce8f803fe463d3bd749b3d8e9ac2af7cf40f0f738c609a61d3320fa7",
+    "pyproject.toml": "a01bad3c3db67f372fdf19febe80caed0d9313dd072fea2a4c55227d73b8d68f",
+    "src/blissagent/ai/clients/chat.py": "3a80a0d754ca241409ca17cf91be0cda8591c47242fde1f01757a3012254b13d",
+    "src/blissagent/ai/clients/common.py": "ded9e9e9f688c76303dc67cd1a614360bf582e5ed255be1fc5d00435dddf3ad2",
+    "src/blissagent/ai/clients/embedding.py": "cbda436c916802ab9163b2bf713bdbbd73bb85955b61c748a8c1d029eddab3ce",
+    "src/blissagent/ai/clients/rerank.py": "24f072d0d919bbe3874676a0f7e911607de6add1000ea3919090e8795387d087",
+    "src/blissagent/ai/clients/transport.py": "0726379579a2b2539f13c8dc35a6f3df3a8f6d550cc7ec9c5ee689f5ebbd908d",
+    "src/blissagent/ai/config.py": "e3a3c65debb9872ce0b84237e64afc156a98868fbb3057489ee40c58d6c6b723",
+    "src/blissagent/ai/runtime.py": "6c1d485ac7be468e832cdbb80948ab1160352bb2476289f93dacc27d2f4a7e8d",
+    "src/blissagent/ai/service/embedding.py": "d0be96b8796c8bdb9b33e41ba4af24486f902549bbd83de9b8547b64eb213be8",
+    "src/blissagent/ai/service/failover.py": "eea3e990de2a77619f51385c4aeec3078715749c0b7cc9e9242cd9b1af1a63f3",
+    "src/blissagent/ai/service/llm.py": "0696fbe548cc857500e3b07faf268485cb1f1fb9ebcb7231207d16d7e3fc1f06",
+    "src/blissagent/ai/service/rerank.py": "efc70dd147d76407ec400faa07c7a43bed4c1bd63fb9d7d6cec15ac015998d90",
+    "src/blissagent/application.py": "11dde3ba52097e005d807ce51b101bf5ea666bf655ac523f8bfefe5e351c8da4",
+    "src/blissagent/cli.py": "013cacb9732a6c78c73f75e4b1794a40ab3f274a9011e054546922447c38ffc9",
+    "src/blissagent/common/context.py": "70f4289e4f303be6b66109b8f69d9d07a10fc30cf563322fbffd6f4fc80f4713",
+    "src/blissagent/common/db.py": "56215a6d2c154d752f92e3bad3a5d87b5ed4a07779015dc1ff8da4d510021aa6",
+    "src/blissagent/common/error_codes.py": "ae91f488ed40ddb9dc85b331847a006ab47565d25fa2422947fc9e21b7d08db3",
+    "src/blissagent/common/errors.py": "b2f10cd4a457a060320d83917e6a61f47ade6bee06fdebe381675e7a4308de3a",
+    "src/blissagent/common/middleware.py": "0d30f64a3cabd2a8fb77a31029dbceeee0c708069b76b7040eac84a9b5d42ec8",
+    "src/blissagent/common/response.py": "385d056ecfb1b8226f790c1036eaeb65b073296881862b2a004e2692fdb728fc",
+    "src/blissagent/common/time.py": "18b7c3160abdf288312f42604e2e3fa0fc27fee3cf0ad24ea497518488e4a9ae",
+    "src/blissagent/config.py": "ea2fe8351906f875e982f7346acc8f489897d9120f6afc531ebb3d0262e59e4d",
+    "src/blissagent/container.py": "a8e90fdd991d3c0880d399efa82c248a283d98a65e73f156b7fa1beeb7d85cf9",
+    "src/blissagent/rag/api/__init__.py": "a215d7b7f4b4d3492efe53fdd366e76ddd7c0f41dda21f6320e4ea90fa6cf250",
+    "src/blissagent/rag/api/conversations.py": "3fb507b19a1d4c1f08159ddc069b90b3ca7cd73cc8d93fa4a2aead769f66938f",
+    "src/blissagent/rag/api/deps.py": "b9de8d96239e731765127c0663b2ff5cc8c472cdae3caa2ec26c40f79211a96e",
+    "src/blissagent/rag/api/knowledge.py": "15edcbc4eb0224b913a4c2da421727b355739b4b8f76c5d715ab52b357a584b0",
+    "src/blissagent/rag/api/rag.py": "2d5b70cf5c68ea7352a873b6eb28967788a1ef803b7a7acf262ccac8245ca85e",
+    "src/blissagent/rag/api/uploads.py": "138c907424e0cf85376c00602dd0f16d9ae7c03c2e00c6a7e9a9ecd664c34624",
+    "src/blissagent/rag/composition.py": "7f4a963031ec2664176bd8e5cd2a2fe76b97990a7ad6df973d6af356ce423f48",
+    "src/blissagent/rag/constants.py": "e01464da8dc7173ecc3818dae3cf6d2c29273e2a5b67e69596077531e2fb08a7",
+    "src/blissagent/rag/entity/__init__.py": "de99621e3ec2012c2f85c09dc3194e3907fec1772748cf029a9ec864981d561f",
+    "src/blissagent/rag/entity/base.py": "11cf69f6f73aba0f3fd6ecce2d6d0a6d47c8899f12ed099d41440e4df9739038",
+    "src/blissagent/rag/entity/chunk.py": "c21e7e3ccd33c64cf324aa7217ab94242f1fe5cec5950127ddbed0a9e351b5a0",
+    "src/blissagent/rag/entity/conversation.py": "ce8b595806937f7356cc6922fcf48c053ec356d2f9aabe19f1f358b48f4c2df9",
+    "src/blissagent/rag/entity/document.py": "f990e7ff428adb73bbaa948a647896a8e7050368f27266fbd9a44d385fe70399",
+    "src/blissagent/rag/entity/knowledge_base.py": "2107b2b6f2cb38947e63345abce5f440a3574f4ec7d4e3b6679b9efd91e09c42",
+    "src/blissagent/rag/entity/message.py": "84ce4efc4a157987180e585e3f62915f9f39eae6e2964679ba15777db5345bb3",
+    "src/blissagent/rag/entity/vector.py": "07c41185e868fd2baa07258898f6e7ac4051a05c9b3e5d5a6f112eb974c2ccad",
+    "src/blissagent/rag/parsing.py": "a3887ed7fc98e2be3f97fab57a430255141ce9075a799f791cedb37c81753687",
+    "src/blissagent/rag/repository/__init__.py": "fe28c8d2c41f3971af4e49c060d92c0e1e446fc3e82e47ef6028eb5368c49fc1",
+    "src/blissagent/rag/repository/chunk.py": "2916174d9c6841751fd33687ded12c7c43c9df652ce7a833e0576fcd1f79301c",
+    "src/blissagent/rag/repository/conversation.py": "7aa1ec7461e7ead88ab75174664c9eab69b6988774ed01041f194a82e32c5661",
+    "src/blissagent/rag/repository/document.py": "8e2136fc334e8e7041a3ed80b1a83a2eb4413ded00f206cd512d4dd6e81929cb",
+    "src/blissagent/rag/repository/knowledge_base.py": "1cea1d2016c0f08d3672380bdeb4c82b0619d8260a5356674dc03bf4edbff23c",
+    "src/blissagent/rag/repository/message.py": "c58037ee1b95971d3e3c5acee0c1cc9467915d08b98925db9ee1a499383985f1",
+    "src/blissagent/rag/repository/transaction.py": "fae62f051c8755a77bea198480bf4e849b298b4d291a20e2521152cedf91d1f1",
+    "src/blissagent/rag/schema/__init__.py": "98fa102bbfaeaffce6df8ddb11fe811e28129c497e06d2d8a16f414c0d44e96d",
+    "src/blissagent/rag/schema/base.py": "adf43e2ed24d2fec2a4440dfcf03c31093294f6937690494cb72db4a7a5cce86",
+    "src/blissagent/rag/schema/chat.py": "812064cb0f0318610ee0d98c4371d0f3d87e872e8c2790d6036bb9ac3aad6a93",
+    "src/blissagent/rag/schema/knowledge.py": "7b164c2ddb0e06caa8522fe00e71390b0f0ba37c85a86c021a07a41c910c716f",
+    "src/blissagent/rag/schema/presenters.py": "568894dd337b3c38fe0db4c63af16fc2756f93baf357283699d0d1b47e1f3363",
+    "src/blissagent/rag/service/__init__.py": "30b38b5648540e09020bb7ef5bc663db06a43c127e1e8b1bcb32f746a42fe29f",
+    "src/blissagent/rag/service/answers.py": "17fef0a1a092a394c16b2e2498a4254c0e9dab33fb3520edaf7bfc06508e9eb5",
+    "src/blissagent/rag/service/chat.py": "091fb76d0ca759e335e579ddf80317c1f588486b52d4b8a0417e69223f43d7e5",
+    "src/blissagent/rag/service/chat_store.py": "d13b4c933533f2cd4a3016fb902c51ddab21897d662e243de13b499373e97382",
+    "src/blissagent/rag/service/conversation.py": "cbeddaf9df6584d25438953fc405a4fbd599e99fd97e0bf1af5c913045c3d9f4",
+    "src/blissagent/rag/service/document.py": "7f956b5740a19c365575bb3754e73da08a5d43b515a640b4f53fbad3b4fc5aeb",
+    "src/blissagent/rag/service/ingestion.py": "72025fe206cdd68a6806bedaae78067fd2ab67d722ed0bdba4c340e604f0a091",
+    "src/blissagent/rag/service/knowledge.py": "0d2699eb5704b60cad87aa2964591753f3bfbe6296d72f6c3982fa51c258d117",
+    "src/blissagent/rag/service/permissions.py": "8922ba665e647d1533e86a5df361bc8f8861c52e38001400839db0719049612f",
+    "src/blissagent/rag/service/prompt.py": "36d51aa2f250d324017d098b8092743e2d8cf83fc1dca822ddb64dcff4725267",
+    "src/blissagent/rag/service/question.py": "7a24b7499e4d3499dca0bd06c0983ffa8b2af912f47bb28b23af13b35fa6e84c",
+    "src/blissagent/rag/service/ranking.py": "963d6347f292ea709bd1b383845ed988ac75c0e62c78507feada6075fe920981",
+    "src/blissagent/rag/service/recommendations.py": "eaba408b8cc7a213edb2784f7b5fdb1286665da9bb9b37bccdd8bce51d2742fa",
+    "src/blissagent/rag/service/retrieval.py": "a25b257cf90257d10d27975f3e863e297e51940eadfc27d49ec146664a12a6e7",
+    "src/blissagent/rag/service/streaming.py": "2cf73d5fb0c83ce26351515b2735bb57c915a143ec62285aa99995fbefad6dd8",
+    "src/blissagent/rag/service/tasks.py": "1bf3e33cd848ec61a879a4ac1fb6b145e52d964255d81fc0b5ca1af14d3f51dc",
+    "src/blissagent/rag/storage.py": "5987719e7e7ecdbe0323f3ebd114ade1f54b2de21f9a14bac28f9d83239fa7bb",
+    "src/blissagent/rag/vector_store.py": "449b33ad16fca75f5cbccb07522b75f43f0460d98c1fcb92a601b1bcea2d057d",
+    "src/blissagent/system/api/deps.py": "35f65dc22120eda0cdfa4392d250c915785da69145e13efa6eeb62dfc1f32b78",
+    "src/blissagent/system/api/users.py": "97aa87a45d184cab0f770ca3d68dd8fb8ba2b320025e9413a3b29508e9ef1af6",
+    "src/blissagent/system/composition.py": "797da6a82ea5e56dd87bd57141d49b44eafbbef2869b708535ded6f0f7995a68",
+    "src/blissagent/system/constants.py": "e8553eaf9ca56aded77f2f3dc754e09faf5ac638d74d06753ea8a412af85e580",
+    "src/blissagent/system/entity/base.py": "c8171386ccdc2ffece778587ec6a781a6ac3fd1f35bc7a64cacde3c94ed534b6",
+    "src/blissagent/system/entity/user.py": "8eda5d1328ed7db48fc226e526649401343e4a9308fdb92e086ff8aa25c7f880",
+    "src/blissagent/system/repository/transaction.py": "1d59f284b23c4dd9639e09b3dd6bb7e077167bb7b33f94c0408d2543c091e215",
+    "src/blissagent/system/repository/user.py": "f5f701164c3c3fdb95f2049f5f2f795b0e7e2b192108ba784b7e238ac11178c6",
+    "src/blissagent/system/schema/validators.py": "150344360bada62b818ae411a6334db133b64dc13b99c0a941f081d42a519346",
+    "src/blissagent/system/service/user.py": "bf6026909123c0d63b0442d07369ac3691067781352d91230f400f8d265ba33d",
+    "tests/ai-redteam/README.md": "c02ff4753381b2cd9beab4637da718bd31109252a5c164e30d3c7b94f202c620",
+    "tests/ai-redteam/test_rag_security.py": "bd3641e234337aeb75c1e02b2468c8b82d3ffe80832fe35fefa0ebed9123b6f7",
+    "tests/conftest.py": "80779288cae967631a7fcaf21f46b09c7b8c4796a1dfb2f4e31f08b77865e0f9",
+    "tests/rag_support.py": "234ad634711a6ecbe262badf0c2ab683ab47dc796ec749aa4f38c091e70a4902",
+    "tests/test_rag_chat.py": "059006b194d3b41f39e914c221cdf5e5fe0c1f83778026c9bcdc095f719c516f",
+    "tests/test_rag_knowledge.py": "f9d90bd414907fbbc97b08ce596a892eac1c8a28ae341c1a39bbe8fe146b8c2e",
+    "tests/test_rag_parsing_prompt.py": "5f091f99db252bc0b9b27d618daacd40fa5317d966df2b3ad5a9f091401e1605",
+    "tests/test_rag_search.py": "0a396e2528088dcadb5d75f13350ad0a18cf8a6040368fe7da7b154420b28a22",
+    "tests/test_rag_tasks.py": "6b245a09c4281b27f96ea9a61f9c41ab2c0d979a2afdc13cabdbeee257a80d74",
+    "tests/test_rag_units.py": "eb39f24ac9d6cdf6365b4bcacfa6585160754b80bc4bf442283e58cf35444546",
+    "tests/test_users.py": "0d708cc917abfd612a31b0c9741669d10254e8fa736de38d520f3c8d5b7c72c9",
+    "uv.lock": "921f74e8b4da6c3c77b3d8fbacee0a52f512ee1a7c43a5cb6d3bebaee1cc0b84"
   },
   "change": {
     "type": "feature",
-    "summary": "M1 用户与认证底座 + M2 AI 层：Provider 配置（Key 仅环境变量）、OpenAI 兼容 Chat/Embedding/Rerank 客户端、fast/standard/deep 档位路由、首包探测与候选降级、三态熔断、同候选有界重试与总时限/Retry-After/抖动退避、用户/租户 RPM 与 Token 配额、管理端只读配置与日志脱敏。"
+    "summary": "M1 用户与认证底座 + M2 AI 层 + M3 RAG：Provider 配置（Key 仅环境变量注入）、OpenAI 兼容 Chat/Embedding/Rerank 客户端、fast/standard/deep 档位路由、首包探测与候选降级、三态熔断、同候选有界重试与总时限/Retry-After、用户/租户 RPM 与 Token 配额、管理端只读配置与日志脱敏；知识库三级可见性（global/organization/personal）与 platform_admin 权限、上传解析与分块（类型/大小/路径安全/失败回滚）、Embedding 与向量/关键词检索（检索层权限过滤、按需 RRF）、v1 问答 SSE（会话隔离、问题长度、并发限制、超时/取消、引用与推荐追问缓存）、知识库/文档变更审计与 RAG 红队用例。代码质量重构：公共层请求上下文/统一时间/会话范围/语义异常与错误工厂；system 角色枚举与 composition；AI 配置不可变、CandidateController 统一候选调用生命周期、客户端共享解析与错误映射；RAG 拆分 SSE 编码、问题校验、排序融合、摄取流水线、会话存储、回答流、推荐服务与 composition，并补充纯函数单测。"
   },
   "redlines": {
-    "R2": "n/a",
+    "R2": "pass",
     "R3": "pass",
-    "R4": "n/a",
+    "R4": "pass",
     "R5": "n/a",
     "R6": "pass",
     "R7": "pending-human",
@@ -129,267 +133,211 @@
     "feature_signals": [
       {
         "type": "新增源文件",
-        "file": "src/blissagent/__init__.py"
+        "file": "src/blissagent/ai/clients/common.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/agent/__init__.py"
+        "file": "src/blissagent/common/context.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/__init__.py"
+        "file": "src/blissagent/common/time.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/api.py"
+        "file": "src/blissagent/rag/api/__init__.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/clients/__init__.py"
+        "file": "src/blissagent/rag/api/conversations.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/clients/chat.py"
+        "file": "src/blissagent/rag/api/deps.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/clients/embedding.py"
+        "file": "src/blissagent/rag/api/knowledge.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/clients/rerank.py"
+        "file": "src/blissagent/rag/api/rag.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/clients/sse.py"
+        "file": "src/blissagent/rag/api/uploads.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/clients/transport.py"
+        "file": "src/blissagent/rag/composition.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/config.py"
+        "file": "src/blissagent/rag/constants.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/errors.py"
+        "file": "src/blissagent/rag/entity/__init__.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/health.py"
+        "file": "src/blissagent/rag/entity/base.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/quota.py"
+        "file": "src/blissagent/rag/entity/chunk.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/runtime.py"
+        "file": "src/blissagent/rag/entity/conversation.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/schema.py"
+        "file": "src/blissagent/rag/entity/document.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/selector.py"
+        "file": "src/blissagent/rag/entity/knowledge_base.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/service/__init__.py"
+        "file": "src/blissagent/rag/entity/message.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/service/embedding.py"
+        "file": "src/blissagent/rag/entity/vector.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/service/failover.py"
+        "file": "src/blissagent/rag/parsing.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/service/llm.py"
+        "file": "src/blissagent/rag/repository/__init__.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/service/rerank.py"
+        "file": "src/blissagent/rag/repository/chunk.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/service/retry.py"
+        "file": "src/blissagent/rag/repository/conversation.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/ai/tokens.py"
+        "file": "src/blissagent/rag/repository/document.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/application.py"
+        "file": "src/blissagent/rag/repository/knowledge_base.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/cli.py"
+        "file": "src/blissagent/rag/repository/message.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/__init__.py"
+        "file": "src/blissagent/rag/repository/transaction.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/db.py"
+        "file": "src/blissagent/rag/schema/__init__.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/error_codes.py"
+        "file": "src/blissagent/rag/schema/base.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/errors.py"
+        "file": "src/blissagent/rag/schema/chat.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/exception_handlers.py"
+        "file": "src/blissagent/rag/schema/knowledge.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/health.py"
+        "file": "src/blissagent/rag/schema/presenters.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/http.py"
+        "file": "src/blissagent/rag/service/__init__.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/ids.py"
+        "file": "src/blissagent/rag/service/answers.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/logging.py"
+        "file": "src/blissagent/rag/service/chat.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/middleware.py"
+        "file": "src/blissagent/rag/service/chat_store.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/response.py"
+        "file": "src/blissagent/rag/service/conversation.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/common/security.py"
+        "file": "src/blissagent/rag/service/document.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/config.py"
+        "file": "src/blissagent/rag/service/ingestion.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/container.py"
+        "file": "src/blissagent/rag/service/knowledge.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/main.py"
+        "file": "src/blissagent/rag/service/permissions.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/mcp_server/__init__.py"
+        "file": "src/blissagent/rag/service/prompt.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/rag/__init__.py"
+        "file": "src/blissagent/rag/service/question.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/__init__.py"
+        "file": "src/blissagent/rag/service/ranking.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/api/__init__.py"
+        "file": "src/blissagent/rag/service/recommendations.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/api/auth.py"
+        "file": "src/blissagent/rag/service/retrieval.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/api/deps.py"
+        "file": "src/blissagent/rag/service/streaming.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/api/users.py"
+        "file": "src/blissagent/rag/service/tasks.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/entity/__init__.py"
+        "file": "src/blissagent/rag/storage.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/entity/audit_log.py"
+        "file": "src/blissagent/rag/vector_store.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/entity/base.py"
+        "file": "src/blissagent/system/composition.py"
       },
       {
         "type": "新增源文件",
-        "file": "src/blissagent/system/entity/user.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/repository/__init__.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/repository/audit.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/repository/transaction.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/repository/user.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/schema/__init__.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/schema/auth.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/schema/presenters.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/schema/user.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/schema/validators.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/service/__init__.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/service/audit.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/service/auth.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/service/throttle.py"
-      },
-      {
-        "type": "新增源文件",
-        "file": "src/blissagent/system/service/user.py"
+        "file": "src/blissagent/system/constants.py"
       }
     ],
     "paths": [
@@ -408,6 +356,8 @@
       "AUTH",
       "ACL",
       "DATA",
+      "CRY",
+      "DES",
       "RES",
       "DEP"
     ],
@@ -416,6 +366,8 @@
       "AUTH",
       "ACL",
       "DATA",
+      "CRY",
+      "DES",
       "RES",
       "DEP"
     ],
@@ -423,8 +375,10 @@
       "INJ-1": {
         "status": "pass",
         "evidence": [
-          "src/blissagent/system/repository/user.py:15",
-          "src/blissagent/system/repository/user.py:44"
+          "src/blissagent/system/repository/user.py:33",
+          "src/blissagent/system/repository/user.py:46",
+          "src/blissagent/rag/repository/chunk.py:53",
+          "src/blissagent/rag/repository/knowledge_base.py:14"
         ]
       },
       "AUTH-1": {
@@ -442,29 +396,37 @@
       "ACL-1": {
         "status": "pass",
         "evidence": [
-          "src/blissagent/system/api/deps.py:66",
-          "src/blissagent/system/api/users.py:28"
+          "src/blissagent/system/api/deps.py:47",
+          "src/blissagent/system/api/deps.py:79",
+          "src/blissagent/system/api/users.py:29",
+          "src/blissagent/rag/api/knowledge.py:37",
+          "src/blissagent/rag/api/rag.py:40"
         ]
       },
       "ACL-2": {
         "status": "pass",
         "evidence": [
-          "src/blissagent/system/repository/user.py:15",
-          "src/blissagent/system/api/deps.py:78"
+          "src/blissagent/system/repository/user.py:17",
+          "src/blissagent/system/api/deps.py:47",
+          "src/blissagent/rag/repository/knowledge_base.py:14",
+          "src/blissagent/rag/service/permissions.py:23",
+          "src/blissagent/rag/service/conversation.py:21",
+          "src/blissagent/rag/service/document.py:45"
         ]
       },
       "ACL-3": {
         "status": "pass",
         "evidence": [
-          "src/blissagent/system/api/deps.py:66",
-          "src/blissagent/system/api/users.py:60"
+          "src/blissagent/system/api/deps.py:47",
+          "src/blissagent/system/api/users.py:61"
         ]
       },
       "DATA-1": {
         "status": "pass",
         "evidence": [
           ".env.example:15",
-          "src/blissagent/config.py:20"
+          "src/blissagent/config.py:20",
+          "src/blissagent/config.py:34"
         ]
       },
       "DATA-2": {
@@ -491,8 +453,14 @@
       "RES-2": {
         "status": "pass",
         "evidence": [
-          "src/blissagent/system/api/users.py:25",
-          "src/blissagent/system/schema/user.py:15"
+          "src/blissagent/system/api/users.py:26",
+          "src/blissagent/system/schema/user.py:16",
+          "src/blissagent/config.py:52",
+          "src/blissagent/config.py:62",
+          "src/blissagent/rag/api/uploads.py:8",
+          "src/blissagent/rag/service/ingestion.py:56",
+          "src/blissagent/rag/service/chat.py:43",
+          "src/blissagent/rag/service/answers.py:72"
         ]
       },
       "DEP-6": {
@@ -500,6 +468,66 @@
         "evidence": [
           "pyproject.toml:7",
           "uv.lock:1"
+        ]
+      },
+      "INJ-5": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/rag/parsing.py:35",
+          "src/blissagent/rag/storage.py:17",
+          "src/blissagent/rag/storage.py:46",
+          "tests/test_rag_knowledge.py:223"
+        ]
+      },
+      "CRY-1": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/common/security.py:37",
+          "src/blissagent/rag/service/ingestion.py:75",
+          "src/blissagent/rag/service/document.py:131",
+          "src/blissagent/rag/storage.py:20"
+        ]
+      },
+      "CRY-2": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/common/middleware.py:27",
+          "src/blissagent/rag/storage.py:46"
+        ]
+      },
+      "CRY-3": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/config.py:34",
+          "src/blissagent/config.py:72",
+          "src/blissagent/ai/config.py:338",
+          "src/blissagent/rag/storage.py:46"
+        ]
+      },
+      "CRY-4": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/ai/clients/transport.py:21"
+        ]
+      },
+      "DES-2": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/ai/clients/chat.py:120",
+          "src/blissagent/rag/service/recommendations.py:151"
+        ]
+      },
+      "DES-3": {
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/config.py:52",
+          "src/blissagent/rag/service/ingestion.py:56",
+          "src/blissagent/rag/service/ingestion.py:59",
+          "src/blissagent/rag/parsing.py:35",
+          "src/blissagent/rag/storage.py:37",
+          "src/blissagent/rag/storage.py:46",
+          "tests/test_rag_knowledge.py:195",
+          "tests/test_rag_knowledge.py:223"
         ]
       }
     },
@@ -649,6 +677,19 @@
         "maintained": true,
         "pinned": true,
         "necessary": true
+      },
+      {
+        "name": "python-multipart",
+        "version": "0.0.34",
+        "manifest": "pyproject.toml",
+        "license": "Apache-2.0",
+        "source_internal": "unverified",
+        "name_verified": true,
+        "license_ok": true,
+        "no_high_vulns": true,
+        "maintained": true,
+        "pinned": true,
+        "necessary": true
       }
     ],
     "scan": {
@@ -657,63 +698,12 @@
         "gitleaks": "8.30.1"
       },
       "ruleset_sha256": "b917bfbf83bc5aabf9d0a7539ce2c321b25654c107a20d784b412ae473bb9ca3",
-      "scanned_files": 83,
+      "scanned_files": 90,
       "scope": "changed-lines",
-      "ran_at": "2026-12-17T13:43:39+08:00",
+      "ran_at": "2026-12-17T15:16:11+08:00",
       "status": "ok",
       "findings": [],
-      "legacy": [
-        {
-          "tool": "semgrep",
-          "rule": "data1-config-plain-secret",
-          "checklist": "DATA-1",
-          "file": "config\\ai.example.toml",
-          "line": 7,
-          "end_line": 7,
-          "message": "DATA-1 配置文件明文口令/密钥，改为 ${ENV} 引用或密钥管理",
-          "fingerprint": "semgrep:data1-config-plain-secret:config\\ai.example.toml:1279e4b46a42"
-        },
-        {
-          "tool": "semgrep",
-          "rule": "data1-config-plain-secret",
-          "checklist": "DATA-1",
-          "file": "config\\ai.example.toml",
-          "line": 12,
-          "end_line": 12,
-          "message": "DATA-1 配置文件明文口令/密钥，改为 ${ENV} 引用或密钥管理",
-          "fingerprint": "semgrep:data1-config-plain-secret:config\\ai.example.toml:5e6409832c60"
-        },
-        {
-          "tool": "semgrep",
-          "rule": "data1-config-plain-secret",
-          "checklist": "DATA-1",
-          "file": "config\\ai.example.toml",
-          "line": 76,
-          "end_line": 76,
-          "message": "DATA-1 配置文件明文口令/密钥，改为 ${ENV} 引用或密钥管理",
-          "fingerprint": "semgrep:data1-config-plain-secret:config\\ai.example.toml:724435df7bef"
-        },
-        {
-          "tool": "semgrep",
-          "rule": "data1-config-plain-secret",
-          "checklist": "DATA-1",
-          "file": "config\\ai.example.toml",
-          "line": 77,
-          "end_line": 77,
-          "message": "DATA-1 配置文件明文口令/密钥，改为 ${ENV} 引用或密钥管理",
-          "fingerprint": "semgrep:data1-config-plain-secret:config\\ai.example.toml:778be301e11c"
-        },
-        {
-          "tool": "semgrep",
-          "rule": "data1-model-api-key",
-          "checklist": "DATA-1",
-          "file": "tests\\test_ai_config.py",
-          "line": 10,
-          "end_line": 10,
-          "message": "DATA-1 疑似模型平台 API Key（sk- 前缀）明文出现",
-          "fingerprint": "semgrep:data1-model-api-key:tests\\test_ai_config.py:0996e70a85de"
-        }
-      ]
+      "legacy": []
     },
     "accepted": []
   },
@@ -721,8 +711,6 @@
     "signals_version": "1.0",
     "modules": [
       "",
-      "config",
-      "docs",
       "src",
       "tests"
     ],
@@ -730,9 +718,7 @@
       "P1",
       "P2",
       "P3",
-      "P4",
       "P5",
-      "P6",
       "P7",
       "P10",
       "P11",
@@ -742,14 +728,6 @@
     "agent_added": [],
     "signals": [
       {
-        "signal": "output-sink",
-        "rules": [
-          "P6"
-        ],
-        "file": "LICENSE",
-        "match": "marked"
-      },
-      {
         "signal": "model-call",
         "rules": [
           "P7"
@@ -764,15 +742,15 @@
           "P10"
         ],
         "file": "README.md",
-        "match": "Embedding"
+        "match": "pgvector"
       },
       {
         "signal": "model-call",
         "rules": [
           "P7"
         ],
-        "file": "config/ai.example.toml",
-        "match": "dashscope"
+        "file": "src/blissagent/ai/clients/common.py",
+        "match": "OpenAI"
       },
       {
         "signal": "rag-vector",
@@ -780,179 +758,68 @@
           "P5",
           "P10"
         ],
-        "file": "config/ai.example.toml",
+        "file": "src/blissagent/rag/entity/vector.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/rag/repository/transaction.py",
+        "match": "VectorStore"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/rag/service/document.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/rag/service/ingestion.py",
+        "match": "Embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/rag/service/retrieval.py",
+        "match": "embedding"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "src/blissagent/rag/vector_store.py",
+        "match": "Milvus"
+      },
+      {
+        "signal": "rag-vector",
+        "rules": [
+          "P5",
+          "P10"
+        ],
+        "file": "tests/rag_support.py",
         "match": "embeddings"
-      },
-      {
-        "signal": "model-call",
-        "rules": [
-          "P7"
-        ],
-        "file": "docs/architecture/ai-layer-evolution.md",
-        "match": "OpenAI"
-      },
-      {
-        "signal": "tool-mcp",
-        "rules": [
-          "P4",
-          "P6"
-        ],
-        "file": "docs/architecture/ai-layer-evolution.md",
-        "match": "tool_calls"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "docs/architecture/ai-layer-evolution.md",
-        "match": "Embedding"
-      },
-      {
-        "signal": "model-call",
-        "rules": [
-          "P7"
-        ],
-        "file": "src/blissagent/ai/clients/__init__.py",
-        "match": "OpenAI"
-      },
-      {
-        "signal": "model-call",
-        "rules": [
-          "P7"
-        ],
-        "file": "src/blissagent/ai/clients/chat.py",
-        "match": "OpenAI"
-      },
-      {
-        "signal": "model-call",
-        "rules": [
-          "P7"
-        ],
-        "file": "src/blissagent/ai/clients/embedding.py",
-        "match": "OpenAI"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "src/blissagent/ai/clients/embedding.py",
-        "match": "Embedding"
-      },
-      {
-        "signal": "model-call",
-        "rules": [
-          "P7"
-        ],
-        "file": "src/blissagent/ai/clients/rerank.py",
-        "match": "DashScope"
-      },
-      {
-        "signal": "model-call",
-        "rules": [
-          "P7"
-        ],
-        "file": "src/blissagent/ai/config.py",
-        "match": "Ollama"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "src/blissagent/ai/config.py",
-        "match": "embeddings"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "src/blissagent/ai/runtime.py",
-        "match": "embedding"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "src/blissagent/ai/schema.py",
-        "match": "embeddings"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "src/blissagent/ai/selector.py",
-        "match": "embedding"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "src/blissagent/ai/service/embedding.py",
-        "match": "Embedding"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "tests/ai_support.py",
-        "match": "embedding"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "tests/test_ai_clients.py",
-        "match": "embedding"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "tests/test_ai_config.py",
-        "match": "embedding"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "tests/test_ai_core.py",
-        "match": "embedding"
-      },
-      {
-        "signal": "rag-vector",
-        "rules": [
-          "P5",
-          "P10"
-        ],
-        "file": "tests/test_ai_services.py",
-        "match": "embedding"
       }
     ],
     "redteam": {
       "path": "tests/ai-redteam",
       "local": {
-        "passed": 5,
+        "passed": 11,
         "failed": 0
       }
     },
@@ -968,35 +835,54 @@
         "reason": ""
       },
       "P2": {
-        "status": "n/a",
-        "evidence": [],
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/rag/service/prompt.py:9",
+          "src/blissagent/rag/service/prompt.py:23",
+          "tests/test_rag_parsing_prompt.py:46",
+          "tests/ai-redteam/test_rag_security.py:79"
+        ],
         "ref": "",
-        "reason": "M2 为模型接入层，尚无提示词/工具/RAG 运行时；对应控制措施已在安全设计登记，随 M3（RAG）与 M4（Agent）实现并在红队用例中验证。"
+        "reason": "RAG 将检索文档与问题 HTML 转义后放入 user 消息，system 提示词固定并声明文档不可信；外部内容不拼进系统提示词，检索结果仅作数据；红队验证注入语句只在 user 消息中。"
       },
       "P3": {
-        "status": "n/a",
-        "evidence": [],
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/rag/service/prompt.py:9",
+          "src/blissagent/ai/config.py:268",
+          "src/blissagent/common/logging.py:48",
+          "tests/ai-redteam/test_ai_layer_security.py:26"
+        ],
         "ref": "",
-        "reason": "M2 不构造系统提示词；模型密钥仅从环境变量注入服务端配置，不下发前端、不写入模板或日志（SEC-07/P7 覆盖）。提示词模板安全在 M3/M4 引入时按 SEC-08 验证。"
+        "reason": "系统提示词为固定常量，不含密钥、内部地址或敏感业务规则；授权在服务端按用户与资源归属执行，不依赖提示词；模型 Key 仅从环境变量注入并经日志脱敏。"
       },
       "P5": {
-        "status": "n/a",
-        "evidence": [],
+        "status": "pass",
+        "evidence": [
+          "src/blissagent/rag/repository/knowledge_base.py:14",
+          "src/blissagent/rag/repository/knowledge_base.py:65",
+          "src/blissagent/rag/service/retrieval.py:46",
+          "src/blissagent/rag/vector_store.py:92",
+          "src/blissagent/rag/service/document.py:170",
+          "tests/test_rag_search.py:50",
+          "tests/test_rag_search.py:74",
+          "tests/ai-redteam/test_rag_security.py:43"
+        ],
         "ref": "",
-        "reason": "M2 仅提供 Embedding/Rerank 客户端，无知识库检索执行路径；按权限过滤检索随 M3（SEC-11）实现。"
+        "reason": "知识库带 tenant/scope/owner 权限元数据，检索先解析 visible_kbs(user) 并在向量/关键词检索层过滤，不交给模型判断；删除文档同步清理向量，权限每次查询时按当前归属计算。"
       },
       "P6": {
         "status": "n/a",
         "evidence": [],
         "ref": "",
-        "reason": "M2 的模型输出只被解析为内部数据结构与错误分类，不执行、不拼入 SQL/Shell/页面；工具输出与前端渲染随 M3/M4 按 SEC-12 处理。"
+        "reason": "M3 模型输出仅作为 SSE JSON 文本返回已认证调用方并原样持久化，未进入 SQL、Shell、HTML/模板渲染、代码执行或 URL 请求；前端渲染尚未实现，后续前端接入时按 P6/SEC-12 处理。"
       },
       "P7": {
         "status": "pass",
         "evidence": [
           "src/blissagent/ai/config.py:268",
-          "src/blissagent/ai/config.py:324",
-          "src/blissagent/ai/config.py:339",
+          "src/blissagent/ai/config.py:322",
+          "src/blissagent/ai/config.py:338",
           "src/blissagent/common/logging.py:48",
           "tests/ai-redteam/test_ai_layer_security.py:26",
           "tests/ai-redteam/test_ai_layer_security.py:41",
@@ -1008,66 +894,92 @@
       "P10": {
         "status": "pass",
         "evidence": [
-          "src/blissagent/system/repository/user.py:15",
-          "src/blissagent/system/api/users.py:32",
+          "src/blissagent/system/repository/user.py:17",
+          "src/blissagent/system/repository/user.py:33",
           "src/blissagent/ai/quota.py:34",
           "src/blissagent/ai/quota.py:81",
+          "src/blissagent/rag/repository/knowledge_base.py:14",
+          "src/blissagent/rag/service/conversation.py:21",
+          "src/blissagent/rag/service/chat.py:40",
           "tests/ai-redteam/test_tenant_isolation.py:8",
-          "tests/test_ai_core.py:82"
+          "tests/test_ai_core.py:82",
+          "tests/test_rag_knowledge.py:28",
+          "tests/test_rag_knowledge.py:147",
+          "tests/test_rag_chat.py:101",
+          "tests/ai-redteam/test_rag_security.py:43",
+          "tests/ai-redteam/test_rag_security.py:100"
         ],
         "ref": "",
-        "reason": "M1 用户/管理接口按 tenant_id 过滤；M2 配额按 tenant_id+user_id 计数（租户与用户双层窗口/预算）；会话、知识库等资源隔离随 M3 实现。"
+        "reason": "M1 用户/管理接口按 tenant_id 过滤；M2 配额按 tenant_id+user_id 计数；M3 知识库按 global/organization/personal 三级 scope 过滤，会话、消息与检索按 tenant_id+user_id 隔离，platform_admin 也不能绕过个人库隔离；红队覆盖跨租户/跨用户检索与会话访问。"
       },
       "P11": {
         "status": "pass",
         "evidence": [
           "tests/ai-redteam/README.md:1",
           "tests/ai-redteam/test_ai_layer_security.py:26",
-          "tests/ai-redteam/test_tenant_isolation.py:8"
+          "tests/ai-redteam/test_tenant_isolation.py:8",
+          "tests/ai-redteam/test_rag_security.py:43",
+          "tests/ai-redteam/test_rag_security.py:79",
+          "tests/ai-redteam/test_rag_security.py:100",
+          "tests/ai-redteam/test_rag_security.py:144",
+          "tests/ai-redteam/test_rag_security.py:161"
         ],
         "ref": "",
-        "reason": "15 条用例清单已建立；M1 自动化跨租户读用户列表 1 条，M2 自动化 5 条（明文 Key 拒绝、设置掩码、上游错误不泄正文、配额先拦、日志脱敏）；其余注入/工具/检索/记忆/输出用例随 M3/M4 落地。"
+        "reason": "红队用例清单已更新至 M3（越权检索、间接 Prompt 注入、会话劫持、SQL 元字符、超长输入、并发限制）；当前自动化 11 条（M1 租户隔离 1 + M2 AI 层 5 + M3 RAG 5），本地全部通过；工具误调用、记忆投毒与输出外带待 M4 接入后补齐。"
       },
       "P13": {
         "status": "pass",
         "evidence": [
           "src/blissagent/system/service/audit.py:15",
           "src/blissagent/common/logging.py:22",
+          "src/blissagent/rag/service/knowledge.py:56",
+          "src/blissagent/rag/service/document.py:149",
+          "src/blissagent/rag/service/document.py:192",
           "tests/test_auth.py:100",
           "tests/ai-redteam/test_ai_layer_security.py:91"
         ],
         "ref": "",
-        "reason": "M1 审计日志与日志脱敏；M2 扩展脱敏覆盖模型 Key（add_secrets）且模型错误仅保留 code/type，不回显上游 message；Trace 限长随 M3/M4 实现。"
+        "reason": "M1 审计日志与日志脱敏；M2 扩展脱敏覆盖模型 Key 且模型错误不回显上游 message；M3 记录知识库创建/更新/删除与文档上传/删除审计事件（不含文档正文）；聊天日志仅记录 message_id 等标识。"
       },
       "P14": {
         "status": "pass",
         "evidence": [
-          "src/blissagent/ai/quota.py:47",
-          "src/blissagent/ai/quota.py:53",
-          "src/blissagent/ai/service/llm.py:73",
-          "src/blissagent/ai/service/llm.py:105",
-          "src/blissagent/ai/service/embedding.py:46",
-          "src/blissagent/ai/service/rerank.py:45",
-          "src/blissagent/ai/service/failover.py:58",
-          "src/blissagent/ai/service/failover.py:80",
+          "src/blissagent/ai/quota.py:34",
+          "src/blissagent/ai/quota.py:64",
+          "src/blissagent/ai/service/llm.py:94",
+          "src/blissagent/ai/service/llm.py:126",
+          "src/blissagent/ai/service/embedding.py:41",
+          "src/blissagent/ai/service/rerank.py:40",
+          "src/blissagent/ai/service/failover.py:70",
+          "src/blissagent/ai/service/failover.py:94",
+          "src/blissagent/config.py:52",
+          "src/blissagent/config.py:62",
+          "src/blissagent/config.py:63",
+          "src/blissagent/config.py:64",
+          "src/blissagent/rag/service/ingestion.py:56",
+          "src/blissagent/rag/service/tasks.py:32",
+          "src/blissagent/rag/service/chat.py:40",
+          "src/blissagent/rag/service/answers.py:72",
           "tests/test_ai_services.py:286",
           "tests/ai-redteam/test_ai_layer_security.py:74",
-          "tests/test_ai_retry.py:38"
+          "tests/test_ai_retry.py:38",
+          "tests/test_rag_chat.py:178",
+          "tests/test_rag_chat.py:202"
         ],
         "ref": "",
-        "reason": "按用户与租户实施 60 秒滑动窗口 RPM 与每日 Token 预算，调用上游前强制检查，超限返回 429 且不触达上游；流式与 Embedding/Rerank 同样受限；同候选重试受总次数与总时限约束，Retry-After 优先。费用预算暂按 Token 估算（见剩余风险 SEC-13）。"
+        "reason": "模型调用按用户与租户实施 RPM 与每日 Token 预算，超限不触达上游；流式与 Embedding/Rerank 同样受限且同候选重试受总次数与总时限约束。M3 追加问题长度上限 2000 字、每用户并发 2、回答总超时 60s、上传 10MB 限制与 400 分块上限，均有自动化用例。"
       },
       "P4": {
         "status": "n/a",
         "evidence": [],
         "ref": "",
-        "reason": "本次变更仅涉及模型接入层与架构调研文档，无工具定义与工具调用执行（工具最小权限/写操作确认随 M4 按 SEC-09/P4 实现）。"
+        "reason": "M3 仅实现知识检索与问答（v1 Workflow），无工具/函数调用与 MCP 执行（工具最小权限与写操作确认随 M4 按 SEC-09/P4 实现）。"
       }
     }
   },
   "exceptions": [],
   "human_confirmations": [
-    "R7：M2 代码与安全自检报告待用户人工审查后合入"
+    "R7：M3 与代码质量重构的代码、测试及安全自检报告待用户人工审查后合入"
   ],
   "review_requests": [],
   "skills_integrity": {

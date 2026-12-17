@@ -10,8 +10,10 @@ from fastapi.testclient import TestClient
 from blissagent.application import create_app
 from blissagent.common.db import Base, build_engine
 from blissagent.config import Settings
+from blissagent.rag import entity as _rag_models  # noqa: F401  建表前注册模型
 from blissagent.system import entity as _system_models  # noqa: F401  建表前注册模型
-from blissagent.system.api.deps import build_user_service
+from blissagent.system.composition import build_user_service
+from tests.rag_support import rag_ai, rag_client  # noqa: F401  注册 RAG 测试 fixtures
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "/api/ragent"
@@ -48,7 +50,7 @@ def clean_database(test_db_url):
 
 
 @pytest.fixture()
-def settings(test_db_url, clean_database):
+def settings(test_db_url, clean_database, tmp_path):
     return Settings(
         _env_file=None,
         environment="test",
@@ -60,6 +62,7 @@ def settings(test_db_url, clean_database):
         bootstrap_admin_username="",
         bootstrap_admin_password="",
         docs_enabled=False,
+        rag_upload_dir=str(tmp_path / "uploads"),
     )
 
 

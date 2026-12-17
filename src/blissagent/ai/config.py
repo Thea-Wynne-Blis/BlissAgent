@@ -29,7 +29,7 @@ _ENV_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
 class _StrictModel(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="forbid", frozen=True)
 
 
 class ProviderConfig(_StrictModel):
@@ -334,7 +334,16 @@ def load_ai_settings(
         )
         raise AIConfigError(f"AI 配置校验失败: {details}") from exc
     environment = os.environ if env is None else env
-    for provider in settings.providers.values():
-        if provider.api_key_env:
-            provider.api_key = environment.get(provider.api_key_env, "")
-    return settings
+    resolved_providers = {
+        name: provider.model_copy(
+            update={
+                "api_key": (
+                    environment.get(provider.api_key_env, "")
+                    if provider.api_key_env
+                    else ""
+                )
+            }
+        )
+        for name, provider in settings.providers.items()
+    }
+    return settings.model_copy(update={"providers": resolved_providers})

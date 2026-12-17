@@ -9,14 +9,11 @@ from dataclasses import dataclass, field
 from blissagent.ai.clients.chat import complete_chat, stream_chat
 from blissagent.ai.clients.transport import HttpTransport
 from blissagent.ai.errors import (
-    RETRYABLE_ERROR_KINDS,
     AIConfigError,
     ModelCallFailed,
     ProviderCallError,
     ProviderErrorKind,
 )
-from blissagent.ai.health import ModelHealthStore
-from blissagent.ai.quota import QuotaManager
 from blissagent.ai.schema import (
     ChatChunk,
     ChatRequest,
@@ -26,8 +23,7 @@ from blissagent.ai.schema import (
     Usage,
 )
 from blissagent.ai.selector import ModelSelector, RouteTarget
-from blissagent.ai.service.failover import CandidateFailover, on_candidate_failure
-from blissagent.ai.service.retry import RetryPolicy
+from blissagent.ai.service.failover import CandidateController, CandidateFailover
 from blissagent.ai.tokens import estimate_messages_tokens, estimate_text_tokens
 
 _ROLES = frozenset({"system", "user", "assistant"})
@@ -44,21 +40,46 @@ class StreamMeta:
     usage: Usage = field(default_factory=Usage)
 
 
+@dataclass(slots=True)
+class _StreamCollector:
+    """汇总已转发增量，供流结束后回填元数据与记账。"""
+
+    usage: Usage | None = None
+    finish_reason: str | None = None
+    content_parts: list[str] = field(default_factory=list)
+    thinking_parts: list[str] = field(default_factory=list)
+
+    def add(self, chunk: ChatChunk) -> None:
+        if chunk.usage is not None:
+            self.usage = chunk.usage
+        if chunk.finish_reason:
+            self.finish_reason = chunk.finish_reason
+        if chunk.content:
+            self.content_parts.append(chunk.content)
+        if chunk.thinking:
+            self.thinking_parts.append(chunk.thinking)
+
+    @property
+    def content(self) -> str:
+        return "".join(self.content_parts)
+
+    @property
+    def thinking(self) -> str:
+        return "".join(self.thinking_parts)
+
+
 class LLMService:
     def __init__(
         self,
         selector: ModelSelector,
         transport: HttpTransport,
-        health: ModelHealthStore,
-        quota: QuotaManager,
-        retry: RetryPolicy,
+        controller: CandidateController,
+        failover: CandidateFailover,
     ) -> None:
         self._selector = selector
         self._transport = transport
-        self._health = health
-        self._quota = quota
-        self._retry = retry
-        self._failover = CandidateFailover(health, quota, retry)
+        self._controller = controller
+        self._failover = failover
 
     async def chat(
         self,
@@ -70,7 +91,7 @@ class LLMService:
         preferred_model_id: str | None = None,
     ) -> ChatResult:
         self._validate(request)
-        self._quota.check(principal)  # 先检查配额：超限直接失败，不触达上游
+        self._controller.check_quota(principal)  # 先检查配额：超限不触达上游
         targets = self._selector.chat_targets(
             tier=tier,
             thinking=thinking,
@@ -102,7 +123,7 @@ class LLMService:
         meta: StreamMeta | None = None,
     ) -> AsyncIterator[ChatChunk]:
         self._validate(request)
-        self._quota.check(principal)
+        self._controller.check_quota(principal)
         targets = self._selector.chat_targets(
             tier=tier,
             thinking=thinking,
@@ -110,24 +131,22 @@ class LLMService:
         )
         if not targets:
             raise ModelCallFailed()
+        controller = self._controller
         last_error: ProviderCallError | None = None
-        scope = self._retry.start()  # 首包确认前的重试与切换共享同一个总时限
+        scope = controller.start()  # 首包确认前的重试与切换共享同一个总时限
         for target in targets:  # 只有首包确认前才允许重试或换候选
-            if scope.expired():
+            if not controller.has_budget(scope):
                 break
             key = self._health_key(target)
-            if not self._health.allow(key):
+            if not controller.admit(key):
                 continue
             attempt = 0
             while True:
                 attempt += 1
-                remaining = scope.remaining_ms()
-                if remaining is not None and remaining <= 0:
-                    self._health.release_probe(key)
+                if not controller.has_budget(scope):
+                    controller.release_probe(key)
                     break
-                timeout_ms = target.timeout_ms
-                if remaining is not None:
-                    timeout_ms = min(timeout_ms, max(remaining, 1))
+                timeout_ms = controller.timeout_ms(target, scope)
                 generator = stream_chat(
                     self._transport, target, request, timeout_ms=timeout_ms
                 )
@@ -141,72 +160,49 @@ class LLMService:
                         meta.candidate_id = target.candidate.id
                         meta.provider = target.provider_name
                         meta.model = target.candidate.model
-                    content_parts: list[str] = []
-                    thinking_parts: list[str] = []
-                    usage: Usage | None = None
-                    finish_reason: str | None = None
+                    collector = _StreamCollector()
                     for chunk in buffered:
                         yield chunk
-                        if chunk.usage is not None:
-                            usage = chunk.usage
-                        if chunk.finish_reason:
-                            finish_reason = chunk.finish_reason
-                        if chunk.content:
-                            content_parts.append(chunk.content)
-                        if chunk.thinking:
-                            thinking_parts.append(chunk.thinking)
+                        collector.add(chunk)
                     async for chunk in generator:
                         yield chunk
-                        if chunk.usage is not None:
-                            usage = chunk.usage
-                        if chunk.finish_reason:
-                            finish_reason = chunk.finish_reason
-                        if chunk.content:
-                            content_parts.append(chunk.content)
-                        if chunk.thinking:
-                            thinking_parts.append(chunk.thinking)
-                    self._health.record_success(key)
+                        collector.add(chunk)
                     effective = self._effective_usage(
-                        usage or Usage(),
+                        collector.usage or Usage(),
                         request,
-                        "".join(content_parts),
-                        "".join(thinking_parts),
+                        collector.content,
+                        collector.thinking,
                     )
                     if meta is not None:
-                        meta.finish_reason = finish_reason
+                        meta.finish_reason = collector.finish_reason
                         meta.usage = effective
                     tokens = effective.billable_tokens or estimate_messages_tokens(
                         request.messages
                     )
-                    self._quota.record_usage(principal, tokens)
+                    controller.record_success(
+                        health_key=key, principal=principal, tokens=tokens
+                    )
                     return
                 except ProviderCallError as exc:
                     last_error = exc
                     if committed:  # 已提交后失败只能整体失败，不能重放或换候选
-                        on_candidate_failure(self._health, key, exc)
+                        controller.record_failure(key, exc)
                         raise ModelCallFailed() from exc
-                    if (
-                        exc.kind in RETRYABLE_ERROR_KINDS
-                        and attempt < self._retry.max_attempts
+                    if await controller.should_retry(
+                        scope, attempt=attempt, error=exc, health_key=key
                     ):
-                        delay = self._retry.delay_seconds(
-                            attempt, exc.retry_after_ms
-                        )
-                        if not scope.expired() and scope.can_wait(delay):
-                            try:
-                                await self._retry.sleep(delay)
-                            except asyncio.CancelledError:
-                                self._health.release_probe(key)
-                                raise
-                            continue
-                    on_candidate_failure(self._health, key, exc)
+                        continue
+                    controller.record_failure(key, exc)
                     break
                 except asyncio.CancelledError:
-                    self._health.release_probe(key)
+                    controller.release_probe(key)
+                    raise
+                except GeneratorExit:
+                    controller.release_probe(key)
                     raise
                 finally:
                     await generator.aclose()
-            if scope.expired():
+            if not controller.has_budget(scope):
                 break
         raise ModelCallFailed() from last_error
 

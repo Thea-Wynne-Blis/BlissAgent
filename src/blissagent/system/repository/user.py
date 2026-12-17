@@ -5,6 +5,8 @@ from __future__ import annotations
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from blissagent.common.db import escape_like
+from blissagent.system.constants import Role
 from blissagent.system.entity import User
 
 
@@ -41,7 +43,8 @@ class UserRepository:
             User.tenant_id == tenant_id, User.deleted_at.is_(None)
         )
         if keyword:
-            base = base.where(User.username.ilike(f"%{keyword}%"))
+            pattern = f"%{escape_like(keyword)}%"
+            base = base.where(User.username.ilike(pattern, escape="\\"))
         if is_active is not None:
             base = base.where(User.is_active.is_(is_active))
         total = int(
@@ -59,7 +62,7 @@ class UserRepository:
     def count_active_admins(self, tenant_id: str) -> int:
         stmt = select(func.count()).select_from(User).where(
             User.tenant_id == tenant_id,
-            User.role == "admin",
+            User.role == Role.ADMIN.value,
             User.is_active.is_(True),
             User.deleted_at.is_(None),
         )

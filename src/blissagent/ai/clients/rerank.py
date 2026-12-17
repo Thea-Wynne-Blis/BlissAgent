@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from blissagent.ai.clients.chat import _usage
+from blissagent.ai.clients.common import invalid_response, parse_usage
 from blissagent.ai.clients.transport import HttpTransport
-from blissagent.ai.errors import ProviderCallError, ProviderErrorKind
 from blissagent.ai.selector import RouteTarget
 from blissagent.ai.schema import RerankHit, RerankResponse, Usage
 
@@ -33,15 +32,15 @@ async def rerank_texts(
         timeout_ms=target.timeout_ms if timeout_ms is None else timeout_ms,
     )
     if not isinstance(data, dict):
-        raise _invalid(target)
+        raise invalid_response(target)
     output = data.get("output")
     results = output.get("results") if isinstance(output, dict) else None
     if not isinstance(results, list):
-        raise _invalid(target)
+        raise invalid_response(target)
     best: dict[int, float] = {}
     for item in results:
         if not isinstance(item, dict):
-            raise _invalid(target)
+            raise invalid_response(target)
         index = item.get("index")
         score = item.get("relevance_score")
         if (
@@ -50,12 +49,12 @@ async def rerank_texts(
             or index < 0
             or index >= len(documents)
         ):
-            raise _invalid(target)
+            raise invalid_response(target)
         if (
             isinstance(score, bool)
             or not isinstance(score, (int, float))
         ):
-            raise _invalid(target)
+            raise invalid_response(target)
         value = float(score)
         if index not in best or value > best[index]:
             best[index] = value
@@ -67,13 +66,5 @@ async def rerank_texts(
         candidate_id=target.candidate.id,
         provider=target.provider_name,
         model=target.candidate.model,
-        usage=_usage(data.get("usage")) or Usage(),
-    )
-
-
-def _invalid(target: RouteTarget) -> ProviderCallError:
-    return ProviderCallError(
-        ProviderErrorKind.INVALID_RESPONSE,
-        provider=target.provider_name,
-        candidate_id=target.candidate.id,
+        usage=parse_usage(data.get("usage")) or Usage(),
     )

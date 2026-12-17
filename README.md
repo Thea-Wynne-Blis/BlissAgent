@@ -1,8 +1,9 @@
 # BlissAgent
 
 用 Python（FastAPI + SQLAlchemy + AgentScope 2.x）复刻 ragent 的后端与管理端 API。
-当前进度：**M1 底座**（统一响应/异常、配置、数据库、JWT + bcrypt 认证、用户管理与审计）与
-**M2 AI 层**（Provider 配置、OpenAI 兼容 Chat/Embedding/Rerank 客户端、档位路由、首包探测、熔断降级与配额）。
+当前进度：**M1 底座**（统一响应/异常、配置、数据库、JWT + bcrypt 认证、用户管理与审计）、
+**M2 AI 层**（Provider 配置、OpenAI 兼容 Chat/Embedding/Rerank 客户端、档位路由、首包探测、熔断降级与配额）与
+**M3 RAG**（知识库三级可见性、文档上传解析与分块、Embedding 入库、向量/关键词检索、v1 问答 SSE、引用与推荐追问）。
 
 ## 环境
 
@@ -57,6 +58,64 @@ uv run blissagent
 - 供应商客户端为 OpenAI 兼容协议（Chat / Embedding）；Rerank 使用 DashScope 风格接口
   `/rerank/text-rerank/text-rerank`（Payload 含 `input.query/documents` 与 `parameters`）。
 
+## RAG（M3）
+
+### 知识库与权限
+
+- 角色新增 `platform_admin`（可用离线命令 `create-user --role platform_admin` 创建）。
+- 知识库 `scope` 三级可见性：
+  - `global`：所有登录用户可读，仅 `platform_admin` 可创建、修改、删除；
+  - `organization`：本租户成员可读，仅本租户 `admin` 可创建、修改、删除；
+  - `personal`（默认）：仅创建者本人可见，租户管理员与 `platform_admin` 也不可见；
+- 所有知识库、文档、分块、检索与会话接口都按当前登录用户的 `tenant_id + user_id` 在服务层校验；
+  不可见资源统一返回 404，不泄露是否存在。
+
+### 文档上传与入库
+
+- 支持 `.md` / `.markdown` / `.txt` / `.html` / `.htm` / `.csv`；单文件默认上限 10MB，UTF-8 文本，
+  拒绝二进制、NUL 与非 UTF-8 内容；原始文件名只用于展示，存储键使用租户/知识库目录下的随机 UUID 文件名。
+- 解析后切分为带重叠的分块（默认 800 字符/100 重叠，单文档最多 400 块），同步调用 Embedding 入库；
+  Embedding 不可用或失败时返回 503/4xx 且不留下文档与文件。
+- 向量存储抽象为 `VectorStore` 接口；当前实现将向量以 JSON 存在 PostgreSQL 中并在服务层计算余弦相似度
+  （当前 PostgreSQL 实例未安装 pgvector，可在后续替换为专用向量索引实现）。检索默认使用向量召回，
+  可选关键词 ILIKE + RRF 融合（默认关闭）。
+
+### 接口
+
+所有接口前缀 `/api/ragent`，除登录/健康检查外均需 `Authorization: Bearer <token>`：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET / POST | `/knowledge-base` | 列出可见知识库 / 创建知识库 |
+| GET / PUT / DELETE | `/knowledge-base/{kb_id}` | 知识库详情 / 更新 / 删除（同步清理文档、分块与向量） |
+| GET / POST | `/knowledge-base/{kb_id}/documents` | 文档列表 / 上传文档（multipart 字段 `file`） |
+| GET / DELETE | `/knowledge-base/{kb_id}/documents/{document_id}` | 文档详情 / 删除 |
+| GET | `/knowledge-base/{kb_id}/documents/{document_id}/chunks` | 文档分块列表 |
+| GET | `/conversations` | 当前用户的会话列表 |
+| GET / DELETE | `/conversations/{conversation_id}/messages`、`/conversations/{conversation_id}` | 会话消息列表 / 删除会话 |
+| POST | `/rag/v1/search` | 检索（问题长度受配置限制，返回命中的分块与文档名） |
+| POST | `/rag/v1/chat` | v1 问答（`text/event-stream`，事件 `meta` / `sources` / `message` / `finish` / `done`，异常/取消时为 `error` / `cancel`） |
+| POST | `/rag/v1/stop` | 取消当前用户正在执行的问答任务（`task_id`） |
+| POST | `/rag/v1/messages/{message_id}/recommended-questions` | 生成并缓存该回答的推荐追问（最多 3 条） |
+
+提问默认上限 2000 字符；每个用户同时进行的问答默认最多 2 个（超限返回 429）；
+单次回答总超时默认 60 秒。SSE 事件中的模型输出均为纯文本数据，服务端不做 HTML 渲染。
+
+### RAG 配置项（`BLISSAGENT_` 前缀，均为可选默认值）
+
+| 配置项 | 默认值 | 说明 |
+|---|---|---|
+| `RAG_UPLOAD_DIR` | `data/uploads` | 文档存储根目录（相对项目根） |
+| `RAG_MAX_UPLOAD_BYTES` | `10485760` | 单文件字节上限 |
+| `RAG_CHUNK_SIZE` / `RAG_CHUNK_OVERLAP` | `800` / `100` | 分块长度与重叠 |
+| `RAG_MAX_CHUNKS_PER_DOCUMENT` | `400` | 单文档最大分块数 |
+| `RAG_TOP_K` | `5` | 检索返回数量上限 |
+| `RAG_MIN_SIMILARITY` | `0.0` | 向量召回最低相似度 |
+| `RAG_KEYWORD_ENABLED` / `RAG_RRF_K` | `false` / `60` | 是否启用关键词召回及 RRF 参数 |
+| `RAG_MAX_QUESTION_CHARS` | `2000` | 问题最大字符数 |
+| `RAG_MAX_CONCURRENT_QUESTIONS_PER_USER` | `2` | 每用户并发问答上限 |
+| `RAG_ANSWER_TIMEOUT_SECONDS` | `60` | 单次回答总超时（秒） |
+
 ## 离线创建用户
 
 ```powershell
@@ -70,6 +129,9 @@ uv run blissagent-admin create-user --username alice --role user
 ```powershell
 uv run pytest
 ```
+
+红队用例单独运行：`uv run pytest tests/ai-redteam -q`（需要 PostgreSQL 测试库）。
+当前全量用例 149 个（含 11 个红队安全用例与 6 个重构纯函数单测）。
 
 ## 目录
 
@@ -92,7 +154,14 @@ src/blissagent/
     service/       LLM/Embedding/Rerank 服务（降级、首包探测、熔断记账）
     config.py      从 config/ai.toml 加载（密钥仅来自环境变量）
     api.py         管理端只读配置接口
-  rag/             （M3）知识库、摄取、检索
+  rag/             知识库、文档摄取与解析、Embedding、向量/关键词检索、v1 问答
+    entity/        ORM 实体（知识库、文档、分块、向量、会话、消息）
+    repository/    数据访问与 RagTransactionScope
+    service/       知识库/文档/检索/会话/问答服务、权限与 Prompt
+    api/           知识库、文档、会话与 v1 问答接口
+    parsing.py     上传校验与文本解析/分块
+    storage.py     文档安全存储
+    vector_store.py 向量存储抽象与 PostgreSQL 实现
   agent/           （M4）AgentScope 运行壳、确认与记忆
   mcp_server/      （M4）示例 MCP 工具服务
 ```

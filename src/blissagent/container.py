@@ -8,6 +8,7 @@ from blissagent.ai.runtime import AIServices
 from blissagent.config import Settings
 from blissagent.common.db import Database
 from blissagent.common.security import PasswordHasher, TokenService
+from blissagent.rag.service.tasks import RagTaskRegistry
 from blissagent.system.service import InMemoryLoginThrottle, LoginThrottle
 
 
@@ -18,6 +19,7 @@ class AppContainer:
     password_hasher: PasswordHasher
     token_service: TokenService
     login_throttle: LoginThrottle
+    rag_tasks: RagTaskRegistry
     ai: AIServices | None = None
 
 
@@ -36,6 +38,9 @@ def build_container(
         login_throttle=InMemoryLoginThrottle(
             max_failures=settings.login_max_failures,
             lockout_minutes=settings.login_lockout_minutes,
+        ),
+        rag_tasks=RagTaskRegistry(
+            max_active_per_user=settings.rag_max_concurrent_questions_per_user
         ),
         ai=ai,
     )

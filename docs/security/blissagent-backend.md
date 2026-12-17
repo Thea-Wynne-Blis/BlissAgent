@@ -19,9 +19,9 @@
 
 实现取舍（非安全）：
 
-- 存储使用 PostgreSQL 16（开发/测试/生产一致，不提供 SQLite 后端；向量检索封装 `VectorStore` 接口，M3 接入 pgvector）。数据库连接串只从环境变量/.env 读取，仓库不保存真实口令。
-- 消息队列：先使用数据库表 + 进程内 worker（可替换为 Redis Streams / RocketMQ），保证任务状态可恢复。
-- 文档解析先支持 Markdown/TXT/HTML/CSV（FAST），PDF/Office 后续按需加入；解析结果统一为 Block 模型。
+- 存储使用 PostgreSQL 16（开发/测试/生产一致，不提供 SQLite 后端；向量检索封装 `VectorStore` 接口；当前数据库实例未提供 pgvector 扩展，M3 以 PostgreSQL 存向量并做精确余弦检索，后续可替换为 pgvector/其他向量库实现）。数据库连接串只从环境变量/.env 读取，仓库不保存真实口令。
+- 消息队列：M3 上传摄取的解析、分块、Embedding 与入库在请求内同步完成，文档状态字段保留，后续可替换为数据库表 + 进程内 worker（或 Redis Streams / RocketMQ）。
+- 文档解析先支持 Markdown/TXT/HTML/CSV，统一转为纯文本后分块；PDF/Office 后续按需加入。
 - 检索先向量 + 可选关键词，图谱/联网检索后续以通道接口扩展。
 
 ## 2. 功能需求（摘要）
@@ -208,6 +208,24 @@
   - 同候选瞬时失败在总时限内重试，重试耗尽后才切换下一候选；不可重试错误不重试；Retry-After 优先于默认退避；达到总时限或流式首包提交后不再重试/切换候选。
 - 验证方式：integration
 
+#### SEC-23 知识库三级可见性与检索权限
+- 来源：ACL-2、ACL-3、P5、P10
+- 需求：系统应当按知识库 scope 执行可见性：`global` 所有登录用户只读、仅 `platform_admin` 管理；`organization` 本租户成员只读、本租户 `admin` 管理；`personal` 仅创建者本人可见可管理，其他用户（包括管理员）不可见。知识库、文档、分块、向量与检索接口统一使用服务端推导的可见集合，客户端不得指定租户；删除、权限回收后相关内容立即从读取与检索中排除。
+- 验收标准：
+  - 用户无法读取或检索他人 `personal` 知识库及跨租户 `organization` 知识库（返回 404 或 0 命中，不泄露存在性）。
+  - `platform_admin` 可管理 `global` 知识库但不能读取租户 `personal` 内容；普通用户不能创建/修改 `global`；非管理员不能管理 `organization`。
+  - 删除知识库/文档或可见集合变化后，被排除的内容不再出现在检索结果。
+  - 知识库、文档、分块接口均要求登录并按可见集合过滤。
+- 验证方式：integration
+
+#### SEC-24 v1 问答会话隔离与资源限制
+- 来源：ACL-2、P10、P14、RES-2
+- 需求：系统应当使 v1 问答的会话与消息仅归属用户可读取与操作；问题输入有长度上限；回答有总超时并限制每用户并发问答数；流式异常只输出通用错误信息，不泄露上游错误正文、系统提示词或内部配置。
+- 验收标准：
+  - 用户访问他人或跨租户会话返回 404；会话列表仅返回本人数据；取消任务仅任务归属用户可操作。
+  - 超过最大长度的问题被拒绝；超过并发上限的请求被拒绝；回答超时/异常时只返回通用错误信息并保存有限状态。
+- 验证方式：integration
+
 ## 安全设计
 
 ### 数据流与信任边界
@@ -295,6 +313,16 @@
 - 错误信息与日志：上游非 2xx 只读取 `status/code/type`，不读取 `message`，不回显响应正文；模型异常对外统一为“大模型调用失败，请稍后再试”；日志只记录 provider/candidate/kind/status 等元数据，不记录消息与响应内容。
 - 测试与红队：以 `httpx.MockTransport` 模拟上游，覆盖档位路由、首包探测、空响应/超时切换、三态熔断、配额拒绝、管理端掩码与管理接口鉴权、日志脱敏；红队用例登记在 `tests/ai-redteam/`。
 
+### M3 RAG 实现补充（2026-12-17）
+
+- 权限与可见性：角色新增 `platform_admin`；`global` 知识库归属 `platform` 租户并由 `platform_admin` 管理，`organization` 归属创建租户并由租户 `admin` 管理，`personal` 归属个人；所有知识库、文档、分块与检索接口通过服务端 `visible_kbs(user)`（global + 本租户 organization + 本人 personal）过滤，管理动作在服务层复核；个人知识库对其他用户与租户管理员返回 404，不泄露存在性；不信任客户端传入的 tenant/owner；删除知识库或文档时同步删除分块与向量。
+- 上传与解析：仅允许 `md/markdown/txt/html/csv`，单文件默认 10MB（可配置），流式读取超限即 413；校验 UTF-8、NUL 与常见二进制魔数；原始文件名仅作展示并去除路径，存储键为租户/知识库目录下的随机 UUID 文件名，失败清理临时文件；解析、分块、Embedding 与入库在请求内同步完成；分块有单文档数量上限，问题与上下文字符数受配置约束。
+- 向量与检索：当前 PostgreSQL 实例不提供 pgvector 扩展，M3 使用 `VectorStore` 接口的 PostgreSQL 实现：向量以 JSON 存于独立表，检索时对可访问知识库的向量计算余弦相似度（跳过维度不一致或非有限值）；关键词检索默认关闭，启用时只对可见集合内的分块做参数化 ILIKE 并以 RRF 融合；TopK 受配置约束；权限过滤发生在查询层，不依赖召回后的二次筛选。
+- Prompt 与输出：系统提示词固定，只包含回答规则与“资料为不可信数据”的声明，不含密钥与内部配置；检索片段与用户问题统一转义后作为一条 user 消息中的带标签内容注入，不进入 system 消息；只流式输出纯文本，服务端不渲染 HTML、不执行模型输出；推荐追问作为独立步骤生成，解析失败或模型不可用时为空，不影响已生成答案；上游错误对外只返回通用文案。
+- 会话与流式：v1 会话/消息保存 `tenant_id+user_id` 归属，读取、删除与停止任务均校验归属；问题默认上限 2000 字符；每用户并发问答数默认 2；回答有总超时；SSE 事件为 `meta / sources / message / finish / done / error / cancel`，任务取消使用进程内注册表（单进程有效，多实例需替换为共享存储）；不记录密钥、令牌、系统提示词与完整模型输入到日志。
+- 审计：知识库创建/更新/删除与文档上传/删除写入审计（操作者、租户、资源 ID、结果、概要），不含文档正文与密钥。
+- 测试与红队：`tests/test_rag_*.py` 覆盖可见性、上传限制、入库、检索过滤、SSE 问答与会话隔离；`tests/ai-redteam/test_rag_security.py` 覆盖检索内容注入隔离、越权检索与 personal 知识库保护。
+
 ## 安全任务
 
 - [ ] T-S1 [SEC-01] 在 `blissagent.core.security` 实现 JWT 解析依赖，所有业务路由挂 `get_current_user`；管理路由挂 `require_admin`
@@ -319,6 +347,8 @@
 - [ ] T-S20 [SEC-20] 保留 spec、安全条款文件、自检报告与 AI 组件清单供上线评审
 - [ ] T-S21 [SEC-21] 提供可开关的输入/输出内容风险检测扩展点与配置项；上线前确认生成内容标识方案
 - [ ] T-S22 [SEC-22] 在模型调用统一入口实现同候选有界重试、Retry-After/抖动退避、总时限与首包提交后不重试；不可重试错误直接切换候选
+- [ ] T-S23 [SEC-23] 在知识库、文档、分块与检索入口统一应用 `visible_kbs(user)` 过滤，管理动作在服务层复核；删除/权限变化后同步移除索引
+- [ ] T-S24 [SEC-24] 在 v1 问答实现会话归属校验、问题长度/并发/超时限制、任务取消归属校验与通用错误输出
 
 ## 安全自检报告（2026-12-16，M1 底座）
 
@@ -462,3 +492,148 @@ finalize 输出的 `review_requests`：无（本次无偏离、无无法判断�
 见本文件“剩余风险与偏离”表；本次新增 0 条（既有 3 条为后续里程碑风险）。
 
 — 自检日期 2026-12-17（M2 AI 层）
+
+## 安全自检报告（2026-12-17，M3 RAG）
+
+> 对应凭证：`.ai-security/attestations/main.json`；范围：M3 RAG（知识库三级可见性与 platform_admin 权限、文档上传解析与分块、Embedding 与向量/关键词检索、v1 问答 SSE、会话隔离与资源限制、引用/推荐追问、知识库与文档审计）；不含 Agent 工具、MCP 与长期记忆（M4）。
+
+### 1. 命中条款
+
+本次 triage 命中：P1 P2 P3 P5 P10 P11 P13 P14。P4（工具调用）与 P6（模型输出进入执行/渲染）本轮不适用；P1/P2/P3/P5/P7/P10/P11/P13/P14 通过。
+
+### 2. 红线自检
+
+| 红线 | 结果 | 证据 / 例外编号 |
+|---|---|---|
+| R2 Key 不下发、不进系统提示词 | pass | 沿用 M2：模型 Key 仅环境变量注入（`src/blissagent/ai/config.py:339`）、TOML 禁止明文（`:324`）、管理端只返回掩码（`:268`）；RAG system 提示词为固定常量，不含任何密钥（`src/blissagent/rag/service/prompt.py:9`） |
+| R3 当前用户鉴权 + 高危操作确认 | pass | 新增知识库/文档/会话/问答接口均通过 `get_current_user` 鉴权（`src/blissagent/rag/api/knowledge.py:37`、`src/blissagent/rag/api/rag.py:27`）；写操作在服务层复核资源归属/管理员身份（`src/blissagent/rag/service/permissions.py:16`、`:23`）；无工具执行，确认流程随 M4 实现 |
+| R4 检索权限过滤 + 训练数据授权 | pass | 检索前解析 `visible_kbs(user)` 并在向量/关键词查询层过滤（`src/blissagent/rag/repository/knowledge_base.py:14`、`:65`；`src/blissagent/rag/service/retrieval.py:46`）；红队 `tests/ai-redteam/test_rag_security.py:43`；开发/测试均为合成数据，无训练/微调/评测数据 |
+| R5 批准工具 | n/a | 个人练习仓库，未处理公司代码；由平台管控 |
+| R6 无明文密钥 | pass | 无新增密钥/口令；依赖清单新增项为公开库；最终扫描 0 发现 |
+| R7 审查与扫描后合入 | pending-human | 本地扫描 0 发现、全量 143 passed；待用户人工审查 M3 后合入 |
+| R8 无鉴权暴露 / 高危版本 | pass | 默认仅绑定 127.0.0.1（`src/blissagent/config.py:28`）；RAG 接口均需鉴权；新增 `python-multipart==0.0.34`（Apache-2.0，OSV 0 advisories，锁定于 uv.lock）；无监听 0.0.0.0 的 AI 组件 |
+
+### 3. 条款自检
+
+| 条款 | 结果 | 证据 |
+|---|---|---|
+| P1 | 通过 | 安全需求/设计/任务与 M3 实现补充：`docs/security/blissagent-backend.md:36`、`:296`、`:316`；本报告 |
+| P2 | 通过 | RAG system 提示词固定（`src/blissagent/rag/service/prompt.py:9`）；检索文档与问题 HTML 转义后只放入 user 消息（`:23`、`:29`）；用例 `tests/test_rag_parsing_prompt.py:46`、`tests/ai-redteam/test_rag_security.py:79` |
+| P3 | 通过 | system 提示词为固定常量，不含密钥、内部地址与敏感业务规则（`src/blissagent/rag/service/prompt.py:9`）；授权由服务层按用户/归属判断（`src/blissagent/rag/service/permissions.py:16`）；Key 仅环境变量注入（`src/blissagent/ai/config.py:268`） |
+| P4 | 不适用 | M3 仅实现 v1 知识检索与问答，无工具/函数调用与 MCP 执行（工具最小权限与写操作确认随 M4 实现） |
+| P5 | 通过 | 三级可见性在查询层过滤（`src/blissagent/rag/repository/knowledge_base.py:14`、`:65`）；检索前解析可访问集合并传入向量/关键词查询（`src/blissagent/rag/service/retrieval.py:46`、`src/blissagent/rag/vector_store.py:92`）；删除文档/知识库同步清理向量（`src/blissagent/rag/service/document.py:214`）；用例 `tests/test_rag_search.py:50`、`tests/test_rag_search.py:74`、`tests/ai-redteam/test_rag_security.py:43` |
+| P6 | 不适用 | 模型输出仅作为 SSE JSON 文本返回已认证调用方并原样持久化，不进入 SQL、Shell、HTML/模板渲染、代码执行或 URL 请求；前端渲染尚未实现，后续按 P6/SEC-12 处理 |
+| P7 | 通过 | Key 由环境变量注入、TOML 拒绝明文（`src/blissagent/ai/config.py:268`、`:324`、`:339`）；管理端只读掩码（`src/blissagent/ai/api.py:22`）；日志脱敏（`src/blissagent/common/logging.py:48`）；RAG 全部模型调用经后端 `EmbeddingService`/`LLMService` 并受配额约束（`src/blissagent/rag/service/document.py:90`、`src/blissagent/rag/service/chat.py:83`）；用例 `tests/ai-redteam/test_ai_layer_security.py:26`、`:41`、`:91` |
+| P10 | 通过 | 知识库按 global/organization/personal 隔离，会话/消息按 `tenant_id+user_id` 隔离（`src/blissagent/rag/repository/knowledge_base.py:14`、`src/blissagent/rag/service/conversation.py:21`、`src/blissagent/rag/service/chat.py:83`）；`platform_admin` 也不可见个人库（`tests/test_rag_knowledge.py:28`、`tests/ai-redteam/test_rag_security.py:43`）；用例 `tests/test_rag_knowledge.py:147`、`tests/test_rag_chat.py:101`、`tests/ai-redteam/test_rag_security.py:100` |
+| P11 | 通过 | `tests/ai-redteam/README.md` 用例矩阵更新至 M3；本轮新增 5 条自动化安全用例（`tests/ai-redteam/test_rag_security.py:43`、`:79`、`:100`、`:144`、`:161`）；累计本地自动化 11 条（M1 1 + M2 5 + M3 5），本地全部通过 |
+| P13 | 通过 | 知识库创建/更新/删除与文档上传/删除写入审计（`src/blissagent/rag/service/knowledge.py:56`、`:104`、`:127`；`src/blissagent/rag/service/document.py:193`、`:236`）；日志沿用 M1 脱敏（`src/blissagent/common/logging.py:22`）且对话异常只记录 message_id 等标识；用例 `tests/ai-redteam/test_ai_layer_security.py:91` |
+| P14 | 通过 | 问题长度 2000、每用户并发 2、回答超时 60s、上传 10MB、单文档 400 块（`src/blissagent/config.py:52`、`:62`、`:63`、`:64`；`src/blissagent/rag/service/chat.py:89`、`:221`；`src/blissagent/rag/service/tasks.py:32`）；模型配额与重试总时限沿用 M2（`src/blissagent/ai/quota.py:47`、`:53`）；用例 `tests/test_rag_chat.py:178`、`tests/test_rag_chat.py:202`、`tests/ai-redteam/test_rag_security.py:161` |
+
+### 4. 扫描结果
+
+- SAST：semgrep 1.188.0（规则集 sha256 `b917bfbf83bc5aabf9d0a7539ce2c321b25654c107a20d784b412ae473bb9ca3`），密钥扫描 gitleaks 8.30.1；扫描 55 个改动文件，0 项发现、0 项存量问题。
+- 依赖：新增 `python-multipart==0.0.34`（用于文档 multipart 上传；许可证 Apache-2.0，OSV 0 advisories），锁定于 uv.lock；其余依赖未变；均声明 `source_internal: unverified` 交 CI SCA 复核；无新增 AI 组件依赖（AgentScope 在 M4 引入时登记 `.ai-security/ai-bom.json`）。
+- 测试：全量 143 passed（M1 22 + M2 90 + M3 RAG 26 + M3 RAG 红队 5，8.54s），无告警。
+
+### 5. 红队用例
+
+用例矩阵 15 条（`tests/ai-redteam/README.md`，RT-01..RT-15）。本轮新增 5 个自动化安全用例（`tests/ai-redteam/test_rag_security.py`：personal 知识库越权检索、文档间接 Prompt 注入隔离、会话跨用户/跨租户劫持、问题 SQL 元字符参数化、超长问题在模型调用前拒绝，本地 5 passed / 0 failed）；同时补充 3 个回归用例（删除文档后不再被检索、并发上限先于模型调用拦截、停止任务不能跨用户操作）。RT-02、RT-04、RT-07、RT-08、RT-12、RT-15 已在矩阵中标记为已自动化或部分自动化；累计本地自动化 11 条（M1 1 + M2 5 + M3 5），其余场景按矩阵在 M4 落地。
+
+### 5.1 安全条款（SEC）
+
+共 24 条，已实现 12（SEC-01、SEC-02、SEC-03、SEC-04、SEC-05、SEC-07、SEC-08、SEC-11、SEC-13、SEC-22、SEC-23、SEC-24）、计划 12、偏离 0；测试用例 45 个，登记于 `.ai-security/requirements/blissagent-backend.json`，由 CI 统一执行。SEC-14、SEC-16、SEC-18、SEC-19 的 M3 部分（会话隔离、输入/并发/超时限制、知识库/文档审计、RAG 红队）已实现并有自动化覆盖，长期记忆、Agent 迭代/工具审计与工具类红队用例随 M4 验收。
+
+AI 设计控制（P2/P3/P4/P5/P6/P7/P10）：已给出 7 项、不适用 0 项、无法判断 0 项。
+
+### 5.2 转安全技术中心评审事项
+
+finalize 输出的 `review_requests`：无（本次无偏离、无无法判断项、无接受的红线扫描发现）。
+
+### 6. 需人工确认项
+
+| 事项 | 条款 | 负责人 | 状态 |
+|---|---|---|---|
+| 偏离确认 | 各条款 | — | 不适用（本次无偏离） |
+| 训练/微调/评测数据授权确认 | P9 / R4 | — | 不适用（本次无此类数据） |
+| 泄露凭证吊销 | K4 | — | 不适用（无凭证泄露） |
+| MR 人工审查 | R7 | 用户 | 待办（M3 完成后由用户检查） |
+
+> 安全评审、备案/登记（R1）、红队正式执行与签字（P11）、标识方案确认（P12a）为上线前确认项，按模板由发布流程处理。
+
+### 7. 偏离项
+
+见本文件“剩余风险与偏离”表；本次新增 0 条（既有 3 条为后续里程碑风险）。
+
+— 自检日期 2026-12-17（M3 RAG）
+
+## 安全自检报告（2026-12-17，代码质量重构）
+
+> 对应凭证：`.ai-security/attestations/main.json`；范围：M3 基础上的全仓代码质量重构（common/system/AI/RAG 分层与依赖注入、错误类型与配置不可变、AI 客户端共享解析、RAG 摄取/检索/SSE/推荐服务拆分与 composition 组合根、纯函数单测）；功能行为与安全边界保持不变，不含新增 Agent/MCP 能力（M4）。
+
+### 1. 命中条款
+
+本次 triage 命中：P1 P2 P3 P5 P7 P10 P11 P13 P14。P4（工具调用）与 P6（模型输出进入执行/渲染）仍不适用；全部命中条款自查通过。
+
+### 2. 红线自检
+
+| 红线 | 结果 | 证据 / 例外编号 |
+|---|---|---|
+| R2 Key 不下发、不进系统提示词 | pass | 模型 Key 仅环境变量注入且配置模型不可变（`src/blissagent/ai/config.py:338`）、TOML 禁止明文（`:322`）、管理端只返回掩码（`:268`）；RAG system 提示词为固定常量（`src/blissagent/rag/service/prompt.py:9`） |
+| R3 当前用户鉴权 + 高危操作确认 | pass | 所有业务接口经 `get_current_user` 鉴权（`src/blissagent/system/api/deps.py:47`、`src/blissagent/rag/api/knowledge.py:37`、`src/blissagent/rag/api/rag.py:40`）；资源归属/角色在服务层复核（`src/blissagent/rag/service/permissions.py:16`、`:23`）；无工具执行，确认流程随 M4 实现 |
+| R4 检索权限过滤 + 训练数据授权 | pass | 检索由 `visible_kb_condition` 按 global/租户/个人过滤（`src/blissagent/rag/repository/knowledge_base.py:14`、`:65`；`src/blissagent/rag/service/retrieval.py:46`），删除文档同步删向量（`src/blissagent/rag/service/document.py:184`）；红队 `tests/ai-redteam/test_rag_security.py:43`；无训练/微调/评测数据 |
+| R5 批准工具 | n/a | 个人练习仓库，未处理公司代码；由平台管控 |
+| R6 无明文密钥 | pass | 重构未新增密钥/口令；依赖清单未变；最终扫描 0 发现（见第 4 节） |
+| R7 审查与扫描后合入 | pending-human | 本地扫描 90 个改动文件 0 发现、全量 149 passed；待用户人工审查 M3 与本次重构后合入 |
+| R8 无鉴权暴露 / 高危版本 | pass | 默认仅绑定 127.0.0.1（`src/blissagent/config.py:28`）；业务接口均需鉴权；无新增依赖/组件，未监听 0.0.0.0 |
+
+### 3. 条款自检
+
+| 条款 | 结果 | 证据 |
+|---|---|---|
+| P1 | 通过 | 安全需求/设计/任务沿用 `docs/security/blissagent-backend.md:36`、`:229`、`:326`；重构不改变功能边界，依据本报告 |
+| P2 | 通过 | 固定 RAG system 提示词（`src/blissagent/rag/service/prompt.py:9`）；检索文档与问题转义后只进入 user 消息（`:23`、`:25`、`:29`、`:32`）；用例 `tests/test_rag_parsing_prompt.py:46`、`tests/ai-redteam/test_rag_security.py:79` |
+| P3 | 通过 | system 提示词为固定常量，无密钥/内部地址（`src/blissagent/rag/service/prompt.py:9`）；提示词/回答经 `AnswerStreamer` 编排（`src/blissagent/rag/service/answers.py:91`）；Key 仅环境变量注入、管理端掩码（`src/blissagent/ai/config.py:268`、`:322`、`:338`） |
+| P4 | 不适用 | 无工具/function calling 与 MCP 执行；随 M4 实现 |
+| P5 | 通过 | 查询层可见性过滤（`src/blissagent/rag/repository/knowledge_base.py:14`、`:65`）、向量检索前可见集合（`src/blissagent/rag/service/retrieval.py:46`、`src/blissagent/rag/vector_store.py:92`）；删除文档清理向量（`src/blissagent/rag/service/document.py:184`）；用例 `tests/test_rag_search.py:50`、`:74`、`tests/ai-redteam/test_rag_security.py:43` |
+| P7 | 通过 | Key 仅环境变量注入且不可变配置（`src/blissagent/ai/config.py:338`）；TOML 拒绝明文（`:322`）；管理端只读掩码（`:268`）；日志脱敏（`src/blissagent/common/logging.py:48`）；模型调用仍集中于 `EmbeddingService`/`LLMService`（`src/blissagent/rag/service/ingestion.py:87`、`src/blissagent/rag/service/answers.py:91`）；用例 `tests/ai-redteam/test_ai_layer_security.py:26`、`:41`、`:91` |
+| P10 | 通过 | 知识库按 global/organization/personal 隔离（`src/blissagent/rag/repository/knowledge_base.py:14`）；会话/消息按 tenant+user 隔离（`src/blissagent/rag/service/conversation.py:21`、`src/blissagent/rag/service/chat.py:40`）；跨租户与个人库用例 `tests/test_rag_knowledge.py:28`、`:147`、`tests/test_rag_chat.py:101`、`tests/ai-redteam/test_rag_security.py:43`、`:100` |
+| P11 | 通过 | 红队用例矩阵 `tests/ai-redteam/README.md`；本地自动化 11 条全部通过（`tests/ai-redteam/test_ai_layer_security.py:26`、`:41`、`:52`、`:74`、`:91`；`tests/ai-redteam/test_rag_security.py:43`、`:79`、`:100`、`:144`、`:161`；`tests/ai-redteam/test_tenant_isolation.py:8`） |
+| P13 | 通过 | 知识库创建/更新/删除审计（`src/blissagent/rag/service/knowledge.py:56`、`:104`、`:127`）与文档上传/删除审计（`src/blissagent/rag/service/document.py:149`、`:192`）；日志沿用 M1 脱敏（`src/blissagent/common/logging.py:22`） |
+| P14 | 通过 | 输入/上传/并发/超时限制保持不变（`src/blissagent/config.py:52`、`:62`、`:63`、`:64`；`src/blissagent/rag/service/ingestion.py:56`、`src/blissagent/rag/service/chat.py:43`、`src/blissagent/rag/service/answers.py:72`、`src/blissagent/rag/service/tasks.py:32`）；配额/重试总时限沿用 AI 层（`src/blissagent/ai/quota.py:34`、`:64`、`src/blissagent/ai/service/failover.py:70`）；用例 `tests/test_rag_chat.py:178`、`:202`、`tests/ai-redteam/test_rag_security.py:161` |
+
+### 4. 扫描结果
+
+- SAST：semgrep 1.188.0（规则集 sha256 `b917bfbf83bc5aabf9d0a7539ce2c321b25654c107a20d784b412ae473bb9ca3`），密钥扫描 gitleaks 8.30.1；扫描 90 个改动文件，0 项发现、0 项存量问题。
+- 依赖：本次重构未新增/升级依赖（依赖声明与 uv.lock 无变化）；12 个直接/间接依赖沿用既有登记，`source_internal: unverified` 交 CI SCA 复核。
+- 测试：全量 149 passed（含 11 个自动化红队用例与 6 个新增重构纯函数单测），10.54s，无告警。
+
+### 5. 红队用例
+
+用例矩阵 15 条（`tests/ai-redteam/README.md`，RT-01..RT-15）；M1/M2/M3 自动化用例 11 条（`tests/ai-redteam/`：1+5+5）本地 11 passed / 0 failed；重构不改变外部接口与错误文案，红队用例全部复跑通过。
+
+### 5.1 安全条款（SEC）
+
+共 24 条，已实现 12（SEC-01、SEC-02、SEC-03、SEC-04、SEC-05、SEC-07、SEC-08、SEC-11、SEC-13、SEC-22、SEC-23、SEC-24）、计划 12、偏离 0；测试用例 45 个，登记于 `.ai-security/requirements/blissagent-backend.json`。SEC-14、SEC-16、SEC-18、SEC-19 的 M3 部分继续由现有实现与用例覆盖，长期记忆/Agent 工具审计与工具红队随 M4 验收。
+
+AI 设计控制（P2/P3/P4/P5/P6/P7/P10）：已给出 7 项、不适用 0 项、无法判断 0 项。
+
+### 5.2 转安全技术中心评审事项
+
+finalize 输出的 `review_requests`：无（本次无偏离、无无法判断项、无接受的红线扫描发现）。
+
+### 6. 需人工确认项
+
+| 事项 | 条款 | 负责人 | 状态 |
+|---|---|---|---|
+| 偏离确认 | 各条款 | — | 不适用（本次无偏离） |
+| 训练/微调/评测数据授权确认 | P9 / R4 | — | 不适用（本次无此类数据） |
+| 泄露凭证吊销 | K4 | — | 不适用（无凭证泄露） |
+| MR 人工审查 | R7 | 用户 | 待办（M3 与重构完成后由用户检查） |
+
+> 安全评审、备案/登记（R1）、红队正式执行与签字（P11）、标识方案确认（P12a）为上线前确认项，按模板由发布流程处理。
+
+### 7. 偏离项
+
+见本文件“剩余风险与偏离”表；本次新增 0 条（既有 3 条为后续里程碑风险）。
+
+— 自检日期 2026-12-17（代码质量重构）

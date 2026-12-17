@@ -8,6 +8,8 @@ import uuid
 from starlette.datastructures import MutableHeaders
 from starlette.types import ASGIApp, Receive, Scope, Send
 
+from blissagent.common.context import bind_request_id, reset_request_id
+
 _REQUEST_ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]{8,64}$")
 
 
@@ -24,13 +26,17 @@ class RequestIdMiddleware:
 
         request_id = self._incoming_request_id(scope) or uuid.uuid4().hex
         scope.setdefault("state", {})["request_id"] = request_id
+        token = bind_request_id(request_id)
 
         async def send_with_request_id(message: dict) -> None:
             if message["type"] == "http.response.start":
                 MutableHeaders(scope=message)["X-Request-Id"] = request_id
             await send(message)
 
-        await self._app(scope, receive, send_with_request_id)
+        try:
+            await self._app(scope, receive, send_with_request_id)
+        finally:
+            reset_request_id(token)
 
     @staticmethod
     def _incoming_request_id(scope: Scope) -> str | None:

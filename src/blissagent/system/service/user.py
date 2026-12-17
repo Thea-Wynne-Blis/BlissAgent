@@ -10,6 +10,7 @@ from blissagent.common.errors import bad_request, conflict, not_found
 from blissagent.common.http import ClientInfo
 from blissagent.common.ids import new_id
 from blissagent.common.security import PasswordHasher
+from blissagent.system.constants import DEFAULT_TENANT_ID, Role
 from blissagent.system.entity import User, utcnow
 from blissagent.system.repository import TransactionScope
 from blissagent.system.schema.validators import (
@@ -40,8 +41,8 @@ class UserService:
         *,
         username: str,
         password: str,
-        tenant_id: str = "default",
-        role: str = "user",
+        tenant_id: str = DEFAULT_TENANT_ID,
+        role: str = Role.USER.value,
         avatar: str | None = None,
         is_active: bool = True,
         actor: User | None = None,
@@ -198,12 +199,14 @@ class UserService:
         if not username or not password:
             logger.warning("引导管理员配置不完整，已跳过")
             return
-        if self._tx.users.find_by_username(tenant_id="default", username=username):
+        if self._tx.users.find_by_username(
+            tenant_id=DEFAULT_TENANT_ID, username=username
+        ):
             return
         self.create_user(
             username=username,
             password=password,
-            tenant_id="default",
+            tenant_id=DEFAULT_TENANT_ID,
             role=ADMIN_ROLE,
         )
         logger.info("已创建引导管理员 username=%s", username)

@@ -8,15 +8,19 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from blissagent.common.context import current_request_id
+
 SUCCESS_CODE = "0"
 DEFAULT_SUCCESS_MESSAGE = "success"
 DEFAULT_REQUEST_ID = "-"
 
 
 def request_id_of(request: Request | None) -> str:
-    if request is None:
-        return DEFAULT_REQUEST_ID
-    return str(getattr(request.state, "request_id", DEFAULT_REQUEST_ID))
+    if request is not None:
+        value = getattr(request.state, "request_id", None)
+        if value:
+            return str(value)
+    return current_request_id() or DEFAULT_REQUEST_ID
 
 
 class ApiResponse(BaseModel):

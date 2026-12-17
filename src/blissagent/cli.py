@@ -9,7 +9,7 @@ import sys
 from blissagent.common.errors import AppError
 from blissagent.config import Settings
 from blissagent.container import build_container
-from blissagent.system.api.deps import build_user_service
+from blissagent.system.composition import build_user_service
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -20,7 +20,9 @@ def _build_parser() -> argparse.ArgumentParser:
     create = subparsers.add_parser("create-user", help="创建一个用户")
     create.add_argument("--username", required=True)
     create.add_argument("--password", help="不传时交互式输入")
-    create.add_argument("--role", choices=("admin", "user"), default="user")
+    create.add_argument(
+        "--role", choices=("admin", "user", "platform_admin"), default="user"
+    )
     create.add_argument("--tenant", default="default")
     create.add_argument("--avatar")
     return parser

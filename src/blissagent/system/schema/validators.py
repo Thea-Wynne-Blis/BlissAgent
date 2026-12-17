@@ -5,15 +5,17 @@ from __future__ import annotations
 import re
 
 from blissagent.common.errors import bad_request
+from blissagent.system.constants import Role
 
 USERNAME_PATTERN = r"^[A-Za-z0-9_.-]{3,64}$"
 TENANT_PATTERN = r"^[A-Za-z0-9_.-]{1,64}$"
 USERNAME_RE = re.compile(USERNAME_PATTERN)
 TENANT_RE = re.compile(TENANT_PATTERN)
 
-ADMIN_ROLE = "admin"
-USER_ROLE = "user"
-ROLES = frozenset({ADMIN_ROLE, USER_ROLE})
+ADMIN_ROLE = Role.ADMIN.value
+PLATFORM_ADMIN_ROLE = Role.PLATFORM_ADMIN.value
+USER_ROLE = Role.USER.value
+ROLES = frozenset({ADMIN_ROLE, PLATFORM_ADMIN_ROLE, USER_ROLE})
 
 
 def ensure_username(value: str) -> None:

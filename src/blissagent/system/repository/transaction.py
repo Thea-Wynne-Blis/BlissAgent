@@ -4,18 +4,13 @@ from __future__ import annotations
 
 from sqlalchemy.orm import Session
 
+from blissagent.common.db import BaseTransactionScope
 from blissagent.system.repository.audit import AuditRepository
 from blissagent.system.repository.user import UserRepository
 
 
-class TransactionScope:
+class TransactionScope(BaseTransactionScope):
     def __init__(self, session: Session) -> None:
-        self._session = session
+        super().__init__(session)
         self.users = UserRepository(session)
         self.audits = AuditRepository(session)
-
-    def commit(self) -> None:
-        self._session.commit()
-
-    def rollback(self) -> None:
-        self._session.rollback()

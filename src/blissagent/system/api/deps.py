@@ -10,9 +10,10 @@ from sqlalchemy.orm import Session
 
 from blissagent.common.errors import forbidden, unauthorized
 from blissagent.container import AppContainer
+from blissagent.system.composition import build_auth_service, build_user_service
+from blissagent.system.constants import Role
 from blissagent.system.entity import User
-from blissagent.system.repository import TransactionScope, UserRepository
-from blissagent.system.service.audit import AuditService
+from blissagent.system.repository import UserRepository
 from blissagent.system.service.auth import AuthService
 from blissagent.system.service.user import UserService
 
@@ -27,26 +28,6 @@ def get_db(request: Request) -> Generator[Session, None, None]:
         yield session
     finally:
         session.close()
-
-
-def build_user_service(container: AppContainer, session: Session) -> UserService:
-    tx = TransactionScope(session)
-    return UserService(
-        tx=tx,
-        hasher=container.password_hasher,
-        audit=AuditService(tx.audits),
-    )
-
-
-def build_auth_service(container: AppContainer, session: Session) -> AuthService:
-    tx = TransactionScope(session)
-    return AuthService(
-        tx=tx,
-        hasher=container.password_hasher,
-        tokens=container.token_service,
-        throttle=container.login_throttle,
-        audit=AuditService(tx.audits),
-    )
 
 
 def get_user_service(
@@ -90,6 +71,14 @@ def get_current_user(
 def require_admin(
     user: Annotated[User, Depends(get_current_user)],
 ) -> User:
-    if user.role != "admin":
+    if user.role != Role.ADMIN.value:
+        raise forbidden("权限不足")
+    return user
+
+
+def require_platform_admin(
+    user: Annotated[User, Depends(get_current_user)],
+) -> User:
+    if user.role != Role.PLATFORM_ADMIN.value:
         raise forbidden("权限不足")
     return user

@@ -13,6 +13,7 @@ from blissagent.system.schema import (
     UserUpdateRequest,
 )
 from blissagent.system.schema.presenters import user_payload
+from blissagent.system.constants import Role
 from blissagent.system.service.user import UserService
 
 router = APIRouter(tags=["users"])
@@ -57,7 +58,7 @@ def create_user(
         username=payload.username,
         password=payload.password,
         tenant_id=admin.tenant_id,
-        role="user",
+        role=Role.USER.value,
         avatar=payload.avatar,
         actor=admin,
         client=ClientInfo.from_request(request),

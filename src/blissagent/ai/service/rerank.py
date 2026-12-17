@@ -5,12 +5,9 @@ from __future__ import annotations
 from blissagent.ai.clients.rerank import rerank_texts
 from blissagent.ai.clients.transport import HttpTransport
 from blissagent.ai.errors import ModelCallFailed
-from blissagent.ai.health import ModelHealthStore
-from blissagent.ai.quota import QuotaManager
 from blissagent.ai.schema import Principal, RerankResponse
 from blissagent.ai.selector import ModelSelector, RouteTarget
-from blissagent.ai.service.failover import CandidateFailover
-from blissagent.ai.service.retry import RetryPolicy
+from blissagent.ai.service.failover import CandidateController, CandidateFailover
 from blissagent.ai.tokens import estimate_text_tokens
 
 
@@ -19,15 +16,13 @@ class RerankService:
         self,
         selector: ModelSelector,
         transport: HttpTransport,
-        health: ModelHealthStore,
-        quota: QuotaManager,
-        retry: RetryPolicy,
+        controller: CandidateController,
+        failover: CandidateFailover,
     ) -> None:
         self._selector = selector
         self._transport = transport
-        self._health = health
-        self._quota = quota
-        self._failover = CandidateFailover(health, quota, retry)
+        self._controller = controller
+        self._failover = failover
 
     async def rerank(
         self,
@@ -42,7 +37,7 @@ class RerankService:
             return RerankResponse(
                 results=[], candidate_id="", provider="", model=""
             )
-        self._quota.check(principal)
+        self._controller.check_quota(principal)
         targets = self._selector.rerank_targets(preferred_model_id)
         if not targets:
             raise ModelCallFailed()
@@ -52,12 +47,12 @@ class RerankService:
             principal=principal,
             health_key=self._health_key,
             call=lambda target, timeout_ms: rerank_texts(
-                    self._transport,
-                    target,
-                    query,
-                    documents,
-                    top_n=normalized_top_n,
-                    timeout_ms=timeout_ms,
+                self._transport,
+                target,
+                query,
+                documents,
+                top_n=normalized_top_n,
+                timeout_ms=timeout_ms,
             ),
             usage_of=lambda result: result.usage,
             estimate_tokens=lambda: max(

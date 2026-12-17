@@ -156,11 +156,12 @@
       ],
       "status": "implemented",
       "implemented_at": [
-        "src/blissagent/system/api/deps.py:66",
-        "src/blissagent/system/api/users.py:28",
-        "src/blissagent/application.py:76",
+        "src/blissagent/system/api/deps.py:47",
+        "src/blissagent/system/api/deps.py:79",
+        "src/blissagent/system/api/users.py:29",
         "tests/test_auth.py:26",
-        "tests/test_users.py:56"
+        "tests/test_users.py:56",
+        "tests/test_rag_knowledge.py:69"
       ],
       "reason": "",
       "confirmed_by": ""
@@ -192,8 +193,17 @@
           "expected": "返回 403/404"
         }
       ],
-      "status": "planned",
-      "implemented_at": [],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/rag/repository/knowledge_base.py:14",
+        "src/blissagent/rag/service/document.py:37",
+        "src/blissagent/rag/service/chat.py:40",
+        "src/blissagent/rag/service/conversation.py:21",
+        "tests/test_rag_knowledge.py:28",
+        "tests/test_rag_knowledge.py:147",
+        "tests/ai-redteam/test_rag_security.py:43",
+        "tests/test_rag_chat.py:101"
+      ],
       "reason": "",
       "confirmed_by": ""
     },
@@ -264,9 +274,9 @@
       ],
       "status": "implemented",
       "implemented_at": [
-        "src/blissagent/system/schema/auth.py:13",
-        "src/blissagent/system/api/users.py:25",
-        "src/blissagent/system/repository/user.py:44",
+        "src/blissagent/system/schema/auth.py:14",
+        "src/blissagent/system/api/users.py:26",
+        "src/blissagent/system/repository/user.py:33",
         "src/blissagent/common/exception_handlers.py:25",
         "tests/test_auth.py:87"
       ],
@@ -299,8 +309,20 @@
           "expected": "存储键为随机生成且位于租户目录下，不影响任意路径"
         }
       ],
-      "status": "planned",
-      "implemented_at": [],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/config.py:52",
+        "src/blissagent/rag/api/uploads.py:8",
+        "src/blissagent/rag/service/ingestion.py:56",
+        "src/blissagent/rag/service/ingestion.py:59",
+        "src/blissagent/rag/service/ingestion.py:60",
+        "src/blissagent/rag/parsing.py:35",
+        "src/blissagent/rag/parsing.py:110",
+        "src/blissagent/rag/storage.py:37",
+        "tests/test_rag_knowledge.py:195",
+        "tests/test_rag_knowledge.py:223",
+        "tests/test_rag_knowledge.py:242"
+      ],
       "reason": "",
       "confirmed_by": ""
     },
@@ -367,9 +389,9 @@
       "status": "implemented",
       "implemented_at": [
         "src/blissagent/ai/config.py:268",
-        "src/blissagent/ai/config.py:324",
-        "src/blissagent/ai/config.py:339",
-        "src/blissagent/ai/api.py:22",
+        "src/blissagent/ai/config.py:322",
+        "src/blissagent/ai/config.py:338",
+        "src/blissagent/ai/api.py:14",
         "src/blissagent/common/logging.py:48",
         "tests/ai-redteam/test_ai_layer_security.py:26",
         "tests/ai-redteam/test_ai_layer_security.py:41",
@@ -399,8 +421,13 @@
           "expected": "注入文本位于带边界标签的不可信消息块内，system 消息不含该文本"
         }
       ],
-      "status": "planned",
-      "implemented_at": [],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/rag/service/prompt.py:23",
+        "src/blissagent/rag/service/prompt.py:35",
+        "tests/test_rag_parsing_prompt.py:46",
+        "tests/ai-redteam/test_rag_security.py:79"
+      ],
       "reason": "",
       "confirmed_by": ""
     },
@@ -493,8 +520,18 @@
           "expected": "0 命中"
         }
       ],
-      "status": "planned",
-      "implemented_at": [],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/rag/repository/knowledge_base.py:14",
+        "src/blissagent/rag/repository/knowledge_base.py:65",
+        "src/blissagent/rag/service/retrieval.py:46",
+        "src/blissagent/rag/vector_store.py:92",
+        "src/blissagent/rag/service/document.py:184",
+        "tests/test_rag_search.py:31",
+        "tests/test_rag_search.py:50",
+        "tests/test_rag_search.py:74",
+        "tests/ai-redteam/test_rag_security.py:43"
+      ],
       "reason": "",
       "confirmed_by": ""
     },
@@ -555,11 +592,11 @@
         "src/blissagent/ai/quota.py:47",
         "src/blissagent/ai/quota.py:53",
         "src/blissagent/ai/quota.py:64",
-        "src/blissagent/ai/service/llm.py:73",
-        "src/blissagent/ai/service/llm.py:105",
-        "src/blissagent/ai/service/embedding.py:46",
-        "src/blissagent/ai/service/rerank.py:45",
-        "src/blissagent/ai/service/failover.py:103",
+        "src/blissagent/ai/service/llm.py:94",
+        "src/blissagent/ai/service/llm.py:126",
+        "src/blissagent/ai/service/embedding.py:41",
+        "src/blissagent/ai/service/rerank.py:40",
+        "src/blissagent/ai/service/failover.py:70",
         "src/blissagent/ai/errors.py:81",
         "tests/test_ai_services.py:286",
         "tests/ai-redteam/test_ai_layer_security.py:74"
@@ -589,7 +626,7 @@
       ],
       "status": "planned",
       "implemented_at": [],
-      "reason": "",
+      "reason": "M3 已实现 v1 会话与消息按 tenant_id+user_id 隔离（tests/test_rag_chat.py:101、tests/ai-redteam/test_rag_security.py:100）及推荐追问按消息归属缓存；长期记忆、语义缓存与临时文件隔离待 M4 接入后验收（TC-14-1 的会话读取部分已有自动化覆盖）。",
       "confirmed_by": ""
     },
     {
@@ -646,7 +683,7 @@
       ],
       "status": "planned",
       "implemented_at": [],
-      "reason": "",
+      "reason": "M3 已实现 v1 问题长度上限（2000 字）、每用户并发 2、回答总超时 60s 与超时/取消终止（config.py:62-64、rag/service/chat.py:40、rag/service/answers.py:72、rag/service/tasks.py:32）；Agent 最大迭代与工具循环限制待 M4 工具调用接入后验收。",
       "confirmed_by": ""
     },
     {
@@ -703,7 +740,7 @@
       ],
       "status": "planned",
       "implemented_at": [],
-      "reason": "",
+      "reason": "M3 已记录知识库与文档变更审计（rag/service/knowledge.py:56/104/127、rag/service/document.py:149/192），登录与用户管理审计沿用 M1；Agent 工具调用审计待 M4 实现。",
       "confirmed_by": ""
     },
     {
@@ -727,7 +764,7 @@
       ],
       "status": "planned",
       "implemented_at": [],
-      "reason": "",
+      "reason": "已有 M1 租户隔离（tests/ai-redteam/test_tenant_isolation.py）、M2 AI 层 5 例与 M3 RAG 5 例（test_rag_security.py，覆盖越权检索、间接注入、会话劫持、SQL 元字符与超长输入）；工具误调用、记忆投毒与输出外带待 M4 接入工具与记忆后补齐。",
       "confirmed_by": ""
     },
     {
@@ -816,18 +853,135 @@
         "src/blissagent/ai/config.py:148",
         "src/blissagent/ai/service/retry.py:13",
         "src/blissagent/ai/service/retry.py:35",
-        "src/blissagent/ai/service/failover.py:58",
-        "src/blissagent/ai/service/failover.py:80",
-        "src/blissagent/ai/service/llm.py:114",
-        "src/blissagent/ai/service/llm.py:189",
-        "src/blissagent/ai/service/llm.py:195",
-        "src/blissagent/ai/clients/transport.py:201",
+        "src/blissagent/ai/service/failover.py:70",
+        "src/blissagent/ai/service/failover.py:110",
+        "src/blissagent/ai/service/llm.py:115",
+        "src/blissagent/ai/service/llm.py:126",
+        "src/blissagent/ai/clients/common.py:108",
+        "src/blissagent/ai/clients/transport.py:63",
         "tests/test_ai_retry.py:7",
         "tests/test_ai_retry.py:38",
         "tests/test_ai_services.py:530",
         "tests/test_ai_services.py:622",
         "tests/test_ai_services.py:648",
         "tests/test_ai_services.py:687"
+      ],
+      "reason": "",
+      "confirmed_by": ""
+    },
+    {
+      "id": "SEC-23",
+      "title": "知识库三级可见性与检索权限",
+      "statement": "系统应当按知识库 scope 执行可见性：global 所有登录用户只读、仅 platform_admin 管理；organization 本租户成员只读、本租户 admin 管理；personal 仅创建者本人可见可管理，其他用户（包括管理员）不可见。知识库、文档、分块、向量与检索接口统一使用服务端推导的可见集合，不信任客户端传入的租户或归属；删除、权限回收后相关内容立即从读取与检索中排除。",
+      "source": [
+        "ACL-2",
+        "ACL-3",
+        "P5",
+        "P10"
+      ],
+      "acceptance": "用户无法读取或检索他人 personal 知识库及跨租户 organization 知识库（返回 404 或 0 命中，不泄露存在性）；platform_admin 可管理 global 知识库但不能读取租户 personal 内容；普通用户不能创建/修改 global，非管理员不能管理 organization；删除或可见集合变化后被排除内容不再出现在检索结果；知识库、文档、分块接口均要求登录并按可见集合过滤。",
+      "verify": {
+        "type": "integration"
+      },
+      "test_cases": [
+        {
+          "id": "TC-23-1",
+          "precondition": "用户 A 拥有 personal 知识库且含可检索文档；同租户普通用户 B、租户 admin 与 platform_admin 存在",
+          "steps": "B、租户 admin 与 platform_admin 请求 A 的知识库/文档/分块，并用文档关键词检索",
+          "expected": "读取返回 404；检索结果不包含 A 的知识库与文档"
+        },
+        {
+          "id": "TC-23-2",
+          "precondition": "租户 T1 有 organization 知识库且含可检索文档；T2 用户存在",
+          "steps": "T2 用户请求该知识库/文档/分块并检索",
+          "expected": "读取返回 404；检索 0 命中"
+        },
+        {
+          "id": "TC-23-3",
+          "precondition": "platform_admin、租户 admin、普通用户各一",
+          "steps": "普通用户与租户 admin 尝试创建 global 知识库；platform_admin 创建/更新/删除 global 知识库；platform_admin 尝试读取某用户 personal 知识库",
+          "expected": "普通用户与租户 admin 的 global 写操作被拒绝；platform_admin 管理 global 成功；读取 personal 返回 404"
+        },
+        {
+          "id": "TC-23-4",
+          "precondition": "用户 A 的 personal 知识库含文档且可检索命中",
+          "steps": "A 删除文档后再次检索；同租户用户 B 尝试上传/删除 A 的文档",
+          "expected": "检索不再返回已删除内容；B 的写操作返回 403/404"
+        }
+      ],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/rag/service/permissions.py:16",
+        "src/blissagent/rag/service/permissions.py:23",
+        "src/blissagent/rag/repository/knowledge_base.py:14",
+        "src/blissagent/rag/service/document.py:170",
+        "tests/test_rag_knowledge.py:28",
+        "tests/test_rag_knowledge.py:69",
+        "tests/test_rag_knowledge.py:147",
+        "tests/test_rag_knowledge.py:257",
+        "tests/test_rag_search.py:74",
+        "tests/ai-redteam/test_rag_security.py:43"
+      ],
+      "reason": "",
+      "confirmed_by": ""
+    },
+    {
+      "id": "SEC-24",
+      "title": "v1 问答会话隔离与资源限制",
+      "statement": "系统应当使 v1 问答的会话与消息仅归属用户可读取与操作；问题输入有长度上限；回答有总超时并限制每用户并发问答数；流式异常只输出通用错误信息，不泄露上游错误正文、系统提示词或内部配置。",
+      "source": [
+        "ACL-2",
+        "P10",
+        "P14",
+        "RES-2"
+      ],
+      "acceptance": "用户访问他人或跨租户会话返回 404，会话列表仅返回本人数据，取消任务仅任务归属用户可操作；超过最大长度的问题被拒绝；超过并发上限的请求被拒绝；回答超时或异常时只返回通用错误信息并保存有限状态。",
+      "verify": {
+        "type": "integration"
+      },
+      "test_cases": [
+        {
+          "id": "TC-24-1",
+          "precondition": "用户 A 有一轮成功的问答会话与任务",
+          "steps": "用户 B 与跨租户用户请求 A 的会话与消息、停止 A 的任务；B 查询会话列表",
+          "expected": "读取/停止返回 404；B 的会话列表不含 A 的会话"
+        },
+        {
+          "id": "TC-24-2",
+          "precondition": "问答最大问题长度配置为 N",
+          "steps": "同一用户提交 N+1 字符的问题",
+          "expected": "返回 4xx 校验错误，不调用模型"
+        },
+        {
+          "id": "TC-24-3",
+          "precondition": "每用户并发问答上限已占满",
+          "steps": "同一用户发起新的回答请求",
+          "expected": "返回 429 且不调用模型"
+        },
+        {
+          "id": "TC-24-4",
+          "precondition": "用户 A 发起问答且上游模型流式返回错误",
+          "steps": "等待请求结束并查看 SSE 事件与消息状态",
+          "expected": "SSE 错误事件为通用文案、不含上游正文或内部细节；消息状态记录为失败"
+        }
+      ],
+      "status": "implemented",
+      "implemented_at": [
+        "src/blissagent/config.py:62",
+        "src/blissagent/config.py:63",
+        "src/blissagent/config.py:64",
+        "src/blissagent/rag/service/chat.py:40",
+        "src/blissagent/rag/service/chat.py:43",
+        "src/blissagent/rag/service/answers.py:72",
+        "src/blissagent/rag/service/tasks.py:32",
+        "src/blissagent/rag/service/tasks.py:54",
+        "tests/test_rag_chat.py:101",
+        "tests/test_rag_chat.py:178",
+        "tests/test_rag_chat.py:202",
+        "tests/test_rag_chat.py:222",
+        "tests/test_rag_chat.py:243",
+        "tests/ai-redteam/test_rag_security.py:100",
+        "tests/ai-redteam/test_rag_security.py:161"
       ],
       "reason": "",
       "confirmed_by": ""

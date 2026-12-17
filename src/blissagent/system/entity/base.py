@@ -1,9 +1,5 @@
 """实体层公共工具。"""
 
-from __future__ import annotations
+from blissagent.common.time import utcnow
 
-from datetime import datetime, timezone
-
-
-def utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+__all__ = ["utcnow"]

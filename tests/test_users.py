@@ -177,7 +177,7 @@ def test_last_admin_is_protected_at_service_layer(
 ):
     from blissagent.common.errors import AppError
     from blissagent.system.entity import User
-    from blissagent.system.api.deps import build_user_service
+    from blissagent.system.composition import build_user_service
 
     container = app.state.container
     second = make_user("admin2", ADMIN2_PASSWORD, role="admin")

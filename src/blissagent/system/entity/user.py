@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from blissagent.common.db import Base
 from blissagent.system.entity.base import utcnow
+from blissagent.system.constants import Role
 
 
 class User(Base):
@@ -21,7 +22,7 @@ class User(Base):
     tenant_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
     username: Mapped[str] = mapped_column(String(64), nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
-    role: Mapped[str] = mapped_column(String(16), nullable=False, default="user")
+    role: Mapped[str] = mapped_column(String(16), nullable=False, default=Role.USER.value)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
     token_version: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
     avatar: Mapped[str | None] = mapped_column(String(255), nullable=True)

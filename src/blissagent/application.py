@@ -17,9 +17,10 @@ from blissagent.common.logging import configure_logging
 from blissagent.common.middleware import RequestIdMiddleware
 from blissagent.config import Settings
 from blissagent.container import build_container
+from blissagent.rag.api import router as rag_router
 from blissagent.system import entity as _system_models  # noqa: F401  建表前注册模型
 from blissagent.system.api import router as system_router
-from blissagent.system.api.deps import build_user_service
+from blissagent.system.composition import build_user_service
 
 
 def create_app(
@@ -44,14 +45,11 @@ def create_app(
         try:
             container.database.create_all()
             app.state.container = container
-            session = container.database.session()
-            try:
+            with container.database.session_scope() as session:
                 build_user_service(container, session).bootstrap_admin(
                     username=app_settings.bootstrap_admin_username,
                     password=app_settings.bootstrap_admin_password,
                 )
-            finally:
-                session.close()
             yield
         finally:
             if owns_ai and container.ai is not None:
@@ -75,4 +73,5 @@ def create_app(
     app.include_router(health_router, prefix=app_settings.api_prefix)
     app.include_router(system_router, prefix=app_settings.api_prefix)
     app.include_router(ai_router, prefix=app_settings.api_prefix)
+    app.include_router(rag_router, prefix=app_settings.api_prefix)
     return app
